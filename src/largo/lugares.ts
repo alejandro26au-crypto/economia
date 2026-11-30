@@ -1,12 +1,13 @@
 // ESCENARIOS del vídeo 1 («El conserje que murió con 8 millones»), diseñados a medida. Mundo de 1080 px de alto;
 // el ancho lo dice ANCHO_LUGAR. Suelo de los exteriores en y = 860. Todo se mueve un poco (nubes, hojas, luces).
 import { Pen } from "../personaje/toon";
-import { arbolito, caja, cl, coche, colinas, degradado, forma, G, INK, mix, nubes, os, P2, rect, rnd, tablas, texto, ventana } from "./base";
+import { arbolito, caja, cl, coche, colinas, degradado, forma, G, INK, lavadora, mix, nubes, os, P2, rect, rnd, tablas, texto, ventana } from "./base";
 import { Lugar } from "./tipos";
 
 export const ANCHO_LUGAR: Record<Lugar, number> = {
   pueblo: 3840, camino: 1920, estacion: 1920, gasolinera: 1920, tienda: 2400, casa: 1920, banco: 1920, arbol: 1920,
   wallstreet: 2400, despacho: 1920, mansion: 2400, salon: 1920, pizarra: 1920, duelo: 1920,
+  electro: 2400, calle: 2400, centro: 1920, tribunal: 1920, partido: 1920,
 };
 type Pinta = (g: G, p: Pen, t: number) => void;
 
@@ -313,6 +314,86 @@ const duelo: Pinta = (g, p, t) => {
   p.band([[960, 0], [960, 1080]], "#f1efe9", 16, 4);
 };
 
-export const LUGARES: Record<Lugar, Pinta> = { pueblo, camino, estacion, gasolinera, tienda, casa, banco, arbol, wallstreet, despacho, mansion, salon, pizarra, duelo };
+
+// ---------------------------------------------------------------- vídeo 2 («El secreto de los 50 días gratis»)
+const electro: Pinta = (g, p, t) => {
+  // tienda de electrodomésticos: pared cálida, fila de lavadoras con su precio, luces de techo y suelo brillante
+  degradado(g, 0, 0, 2400, 860, "#efe3c8", "#e0cfa8");
+  rect(p, 600, 40, 1200, 90, "#2f5f6a"); texto(g, "ELECTRODOMÉSTICOS", 1200, 86, 64, "#f3e3a0");
+  for (let x = 200; x < 2400; x += 500) { p.stroke([[x, 0], [x, 150]], 3); forma(p, [[x - 60, 190], [x + 60, 190], [x + 30, 150], [x - 30, 150]], "#d9a441", 3, 60);
+    const gr = g.createRadialGradient(x, 190, 10, x, 600, 480); gr.addColorStop(0, "rgba(255,226,150,0.4)"); gr.addColorStop(1, "rgba(255,226,150,0)"); g.fillStyle = gr; g.fillRect(x - 500, 150, 1000, 800); }
+  // estanterías del fondo con neveras y teles
+  for (let i = 0; i < 6; i++) { const x = 80 + i * 400; rect(p, x, 220, 160, 300, ["#ecebe6", "#b9bcc2", "#ecebe6"][i % 3], 4); p.stroke([[x, 330], [x + 160, 330]], 4); rect(p, x + 200, 260, 150, 100, "#26242a", 4); rect(p, x + 210, 270, 130, 80, "#5fa0d0", 0); }
+  rect(p, 0, 540, 2400, 20, "#b9a27a", 0);
+  for (let i = 0; i < 9; i++) { const x = 160 + i * 270; lavadora(p, x, 860, 0.9, i % 3 === 1 ? "#cfd6dc" : "#ecebe6", t * 0.2 + i); rect(p, x - 60, 600, 120, 50, "#f1efe9", 3); texto(g, "1.000", x, 626, 38, "#b8383a"); }
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) rect(p, i * 200, 860 + j * 60, 200, 60, (i + j) % 2 ? "#d6cbb8" : "#c9bda6", 1.5);
+  p.stroke([[0, 860], [2400, 860]], 5);
+};
+
+const calle: Pinta = (g, p, t) => {
+  // calle de ciudad: edificios, parada de autobús, cajero en la pared y calzada
+  degradado(g, 0, 0, 2400, 900, "#a9cfe0", "#f0e6cc");
+  nubes(p, t, 2400, 80, 91, 6);
+  const tonos = ["#d9b483", "#c98a5e", "#9aa9c4", "#e6dcc6", "#8fa98a", "#c0504a"];
+  for (let i = 0; i < 8; i++) {
+    const x = i * 310 - 30, h = 420 + rnd(92, i) * 240;
+    rect(p, x, 860 - h, 300, h, tonos[i % 6]);
+    for (let yy = 860 - h + 40; yy < 700; yy += 90) for (let xx = x + 30; xx < x + 270; xx += 80) ventana(p, xx, yy, 46, 60, rnd(i, xx + yy) > 0.4 ? "#cfe2e8" : "#f3d98a", "#f1efe9", false);
+  }
+  // cajero automático en la pared
+  rect(p, 300, 560, 220, 300, "#5d5f66"); rect(p, 320, 580, 180, 40, "#2f7f80", 2); texto(g, "CAJERO", 410, 601, 32, "#ffffff");
+  rect(p, 340, 640, 140, 90, "#9fd0c0", 3); rect(p, 350, 760, 120, 16, "#26242a", 2); for (let i = 0; i < 9; i++) rect(p, 360 + (i % 3) * 34, 790 + Math.floor(i / 3) * 20, 26, 14, "#d6cbb8", 1.5);
+  // parada de autobús
+  const px = 1300;
+  rect(p, px, 520, 520, 26, "#2f5f6a"); for (const x of [px + 20, px + 480]) p.band([[x, 546], [x, 860]], "#8d949c", 12, 3);
+  g.globalAlpha = 0.35; rect(p, px + 40, 560, 420, 240, "#cfe8f0", 3); g.globalAlpha = 1;
+  rect(p, px + 140, 740, 240, 22, "#6b4a32", 3);
+  p.band([[px + 600, 860], [px + 600, 470]], "#8d949c", 10, 3); p.ell(px + 600, 450, 50, 50, "#2f5fa0", 4); texto(g, "BUS", px + 600, 451, 34, "#ffffff");
+  // acera y calzada
+  rect(p, 0, 860, 2400, 50, "#d6cbb8", 0); p.stroke([[0, 860], [2400, 860]], 5);
+  rect(p, 0, 910, 2400, 170, "#6d6f76", 0); p.stroke([[0, 910], [2400, 910]], 4);
+  for (let x = 40; x < 2400; x += 180) p.band([[x, 1000], [x + 90, 1000]], "#e8e3d6", 8, 0);
+  for (let x = 700; x < 2400; x += 900) { p.stroke([[x, 870], [x, 600]], 9); p.ell(x, 598, 24, 16, "#f3d98a", 3); }
+};
+
+const centro: Pinta = (g, p) => {
+  // centro comercial: tiendas al fondo en dos pisos, barandillas de cristal (la escalera es el objeto «escalera»)
+  degradado(g, 0, 0, 1920, 860, "#e8e1d4", "#d6cbb8");
+  for (let piso = 0; piso < 2; piso++) {
+    const y = 80 + piso * 330;
+    rect(p, 0, y + 250, 1920, 30, "#b9a27a", 3);
+    for (let i = 0; i < 5; i++) { const x = 40 + i * 380; rect(p, x, y, 340, 250, ["#8c3b4a", "#2f7f80", "#d9a441", "#3f6fb5", "#6e5a9c"][(i + piso) % 5], 4); rect(p, x + 20, y + 70, 300, 170, "#cfe2e8", 3); texto(g, ["MODA", "HOGAR", "TECNO", "OFERTAS", "CAFÉ"][(i + piso * 2) % 5], x + 170, y + 36, 40, "#ffffff"); }
+  }
+  g.globalAlpha = 0.3; rect(p, 0, 330, 1920, 40, "#cfe8f0", 2); g.globalAlpha = 1;
+  tablas(p, 0, 1920, 860, 1080, "#c9bda6", 200);
+};
+
+const tribunal: Pinta = (g, p) => {
+  // sala del Tribunal Supremo: madera oscura, estrado alto, escudo, banderas y luz cálida
+  degradado(g, 0, 0, 1920, 860, "#7a5232", "#5e3d24");
+  for (let x = 0; x < 1920; x += 160) { rect(p, x + 10, 60, 140, 500, "#6b4a32", 3); rect(p, x + 30, 90, 100, 200, os("#6b4a32", 0.1), 2); }
+  p.ell(960, 170, 110, 110, "#d9b45a", 5); p.ell(960, 170, 80, 80, "#b8902a", 3); texto(g, "⚖", 960, 175, 90, "#fbf7ee");
+  for (const x of [600, 1320]) { p.stroke([[x, 560], [x, 120]], 8); forma(p, [[x, 130], [x + 110, 150 + Math.sin(x) * 4], [x + 110, 300], [x, 280]], x < 960 ? "#b8383a" : "#d9a441", 3, 120); }
+  rect(p, 0, 560, 1920, 20, "#4e3320", 0);
+  // estrado del juez
+  forma(p, caja(560, 520, 800, 340), "#4e3320", 5, 600); rect(p, 600, 560, 720, 60, "#6b4a32", 3);
+  rect(p, 760, 640, 400, 70, "#f1efe9", 3); texto(g, "TRIBUNAL SUPREMO", 960, 676, 44);
+  tablas(p, 0, 1920, 860, 1080, "#6b4a32", 140);
+  const gr = g.createRadialGradient(960, 300, 30, 960, 600, 800); gr.addColorStop(0, "rgba(255,220,150,0.3)"); gr.addColorStop(1, "rgba(255,220,150,0)"); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080);
+};
+
+const partido: Pinta = (g, p, t) => {
+  // pantalla partida: a la izquierda la casa de Lucía (cálida, sol), a la derecha la de Marcos (fría, lluvia)
+  degradado(g, 0, 0, 960, 860, "#f3dcae", "#e6c58a");
+  degradado(g, 960, 0, 960, 860, "#9fb1c4", "#7f93a8");
+  ventana(p, 260, 160, 300, 260, "#bfe0ee"); p.ell(470, 230, 40, 40, "#f6d77a", 3);
+  ventana(p, 1360, 160, 300, 260, "#5d6f86");
+  p.clip(caja(1360, 160, 300, 260), () => { for (let i = 0; i < 30; i++) { const x = 1360 + (rnd(95, i) * 300 + t * 40) % 300, y = 160 + (rnd(96, i) * 260 + t * 500) % 260; p.stroke([[x, y], [x - 6, y + 22]], 2.5, "#cfe2e8"); } });
+  rect(p, 0, 860, 960, 220, "#c9a978", 0); rect(p, 960, 860, 960, 220, "#6d6f76", 0);
+  p.stroke([[0, 860], [1920, 860]], 5);
+  p.band([[960, 0], [960, 1080]], "#f1efe9", 16, 4);
+};
+
+export const LUGARES: Record<Lugar, Pinta> = { pueblo, camino, estacion, gasolinera, tienda, casa, banco, arbol, wallstreet, despacho, mansion, salon, pizarra, duelo, electro, calle, centro, tribunal, partido };
 export const usoMix = mix; // (evita avisos de import sin usar)
 export const usoCl = cl;

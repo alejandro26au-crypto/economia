@@ -5,6 +5,7 @@ import { Idea } from "../motor/tipos";
 import { IdeaLarga } from "../largo/tipos";
 import { idea8 } from "./8";
 import { idea1 } from "./1";
+import { idea2 } from "./2";
 
 export const IDEAS: Idea[] = [idea8];
-export const IDEAS_LARGAS: IdeaLarga[] = [idea1];
+export const IDEAS_LARGAS: IdeaLarga[] = [idea1, idea2];

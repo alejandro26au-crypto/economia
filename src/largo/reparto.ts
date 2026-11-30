@@ -17,6 +17,11 @@ const FICHAS: Partial<Record<Quien, Ficha>> = {
   bibliotecaria: { pelo: "corto", cabello: "pelirrojo", camiseta: "granate", pantalon: "negro", zapatos: "rojos", piel: "clara", cuello: "blanco", piezas: { gafas: true } },
   empresario: { pelo: "tupe", cabello: "negro", camiseta: "gris", pantalon: "negro", zapatos: "negros", piel: "media", piezas: { traje: "gris", corbata: "dorada" } },
   banquero: REPARTO.banquero,
+  // vídeo 2: Lucía y Marcos (sueldo normal, 25-34 años), el juez del Supremo y el vendedor de la tienda
+  lucia: { pelo: "rizos", cabello: "castano", camiseta: "turquesa", pantalon: "vaquero", zapatos: "blancos", piel: "media", cuello: "igual" },
+  marcos: { pelo: "tupe", cabello: "negro", camiseta: "naranja", pantalon: "vaquero", zapatos: "marrones", piel: "morena", cinturon: "cuero" },
+  juez: { pelo: "corto", cabello: "canoso", camiseta: "gris", pantalon: "negro", zapatos: "negros", piel: "rosada", robusto: true, piezas: { abrigo: "negro", gafas: true, arrugas: true } },
+  vendedor: con(REPARTO.tendero, { delantal: "azul" }),
   actor: { pelo: "tupe", cabello: "rubio", camiseta: "turquesa", pantalon: "beige", zapatos: "blancos", piel: "clara", piezas: { gafas: true } },
 };
 // la enfermera lleva pantalón gris (no hay blanco en el kit)

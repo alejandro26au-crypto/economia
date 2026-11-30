@@ -99,3 +99,15 @@ export const coche = (p: Pen, x: number, y: number, s: number, c: string, capoAb
   for (const r of [x - 95 * s, x + 95 * s]) { p.ell(r, y - 28 * s, 30 * s, 30 * s, "#2a2830", 4); p.ell(r, y - 28 * s, 13 * s, 13 * s, "#b9bcc2", 3); }
   p.ell(x + 148 * s, y - 60 * s, 9 * s, 9 * s, "#f3e3a0", 3);
 };
+
+/** lavadora de frente (vídeo 2): puerta redonda, mandos; `girando` mueve la ropa del tambor */
+export const lavadora = (p: Pen, x: number, y: number, s: number, c = "#ecebe6", girando = 0, ropa = "#3f6fb5") => {
+  forma(p, caja(x - 110 * s, y - 280 * s, 220 * s, 280 * s), c, 4, 260 * s);
+  rect(p, x - 110 * s, y - 280 * s, 220 * s, 50 * s, os(c, 0.08), 3);
+  for (let i = 0; i < 3; i++) p.ell(x + (20 + i * 28) * s, y - 255 * s, 9 * s, 9 * s, ["#b9bcc2", "#d9a441", "#3f9a5a"][i], 2);
+  rect(p, x - 95 * s, y - 266 * s, 70 * s, 26 * s, "#cfe2e8", 2);
+  p.ell(x, y - 120 * s, 78 * s, 78 * s, "#b9bcc2", 4);
+  p.ell(x, y - 120 * s, 60 * s, 60 * s, "#9fc3d6", 3);
+  for (let i = 0; i < 3; i++) { const a = girando + i * 2.1; p.ell(x + Math.cos(a) * 28 * s, y - 120 * s + Math.sin(a) * 28 * s, 20 * s, 14 * s, [ropa, "#d0703a", "#ecebe6"][i], 2); }
+  p.stroke([[x - 40 * s, y - 160 * s], [x - 20 * s, y - 175 * s]], 4 * s, "#ffffff");
+};

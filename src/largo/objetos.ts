@@ -2,7 +2,7 @@
 // `vida` = segundos desde que aparece; T(palabra) = segundo (relativo a la escena) en que la voz dice esa palabra.
 import { Pen } from "../personaje/toon";
 import { En } from "../motor/tipos";
-import { caja, cl, clamp, forma, G, gordo, INK, mix, os, P2, rect, rnd, suave, texto } from "./base";
+import { caja, cl, clamp, forma, FUENTE, G, gordo, INK, mix, os, P2, rect, rnd, suave, texto } from "./base";
 import { ObjetoL } from "./tipos";
 
 export type CtxObj = { t: number; vida: number; T: (en: En | undefined, defecto?: number) => number; f: number };
@@ -207,6 +207,7 @@ const ICONOS: Record<string, (p: Pen, g: G) => void> = {
   farmacia: (p) => { rect(p, -45, -45, 90, 90, "#ecebe6", 4); rect(p, -12, -32, 24, 64, "#3f9a5a", 0); rect(p, -32, -12, 64, 24, "#3f9a5a", 0); },
   comida: (p) => { forma(p, caja(-36, -40, 72, 90), "#d9a441", 4, 80); rect(p, -42, -56, 84, 20, "#b8383a", 3); p.ell(0, 6, 22, 22, "#b8383a", 3); },
   limpieza: (p) => { forma(p, [[-30, 50], [30, 50], [34, -20], [12, -40], [-12, -40], [-34, -20]], "#3f6fb5", 4, 80); rect(p, -10, -60, 20, 22, "#ecebe6", 3); for (let i = 0; i < 3; i++) p.ell(46 + i * 10, -50 - i * 16, 8, 8, "#cfe8f0", 2); },
+  gasolina: (p, g) => { rect(p, -40, -50, 70, 110, "#c0504a", 4); rect(p, -28, -36, 46, 30, "#f3e3a0", 3); p.stroke([[30, -20], [55, -5], [55, 40]], 6); texto(g, "GAS", -5, 30, 22, "#ffffff"); },
   tech: (p) => { rect(p, -60, -50, 120, 80, "#26242a", 4); rect(p, -50, -40, 100, 60, "#5fa0d0", 0); rect(p, -20, 30, 40, 12, "#6c7079", 3); rect(p, -50, 42, 100, 10, "#6c7079", 3); },
 };
 const iconos: Dibuja = (g, p, o, c) => {
@@ -362,7 +363,175 @@ const calendario: Dibuja = (g, p, o, c) => {
   g.restore();
 };
 
+
+// ---------------------------------------------------------------- vídeo 2 («El secreto de los 50 días gratis»)
+/** segundos desde la palabra `a`; si no hay palabra, -1 (no ha pasado nunca) */
+const tras = (c: CtxObj, a: unknown) => (a === undefined ? -1 : desde(c, a));
+import { lavadora as dibujaLavadora, ventana } from "./base";
+
+const lavadoraObj: Dibuja = (g, p, o, c) => {
+  // lavadora: `rota` (palabra) = echa humo y se para; `nueva` = brilla; `precio` = etiqueta
+  const k = n(o.k, 1), rota = tras(c, o.rota), brillo = o.nueva ? 0.5 + 0.2 * Math.sin(c.t * 3) : 0;
+  if (brillo > 0) { const gr = g.createRadialGradient(o.x, o.y - 140 * k, 20, o.x, o.y - 140 * k, 380 * k); gr.addColorStop(0, `rgba(255,236,170,${brillo})`); gr.addColorStop(1, "rgba(255,236,170,0)"); g.fillStyle = gr; g.fillRect(o.x - 400 * k, o.y - 540 * k, 800 * k, 800 * k); }
+  const tiembla = rota > 0 && rota < 1 ? Math.sin(c.t * 60) * 6 : 0;
+  dibujaLavadora(p, o.x + tiembla, o.y, k, s(o.color, "#ecebe6"), rota > 0 ? 0 : c.t * 4);
+  if (rota > 0) {
+    for (let i = 0; i < 6; i++) { const u = (c.t * 0.5 + i / 6) % 1; g.globalAlpha = 0.6 * (1 - u); p.ell(o.x + 60 * k + u * 80 * k, o.y - 290 * k - u * 300 * k, (30 + u * 50) * k, (24 + u * 40) * k, "#6c7079", 0); g.globalAlpha = 1; }
+    if (rota > 0.6) { p.stroke([[o.x - 70 * k, o.y - 190 * k], [o.x + 70 * k, o.y - 50 * k]], 16 * k, "#c0392b"); p.stroke([[o.x + 70 * k, o.y - 190 * k], [o.x - 70 * k, o.y - 50 * k]], 16 * k, "#c0392b"); }
+  }
+  if (o.precio) { rect(p, o.x - 90 * k, o.y - 380 * k, 180 * k, 70 * k, "#f1efe9", 3); gordo(g, s(o.precio, ""), o.x, o.y - 345 * k, 46 * k, "#ffd23f", 6); }
+};
+
+const MESES_DIAS: Record<string, number> = { MARZO: 31, ABRIL: 30, MAYO: 31 };
+/** calendario de un mes: marcas en días (círculo de color + texto), recorrido de días que se rellenan uno a uno */
+const mes: Dibuja = (g, p, o, c) => {
+  const k = n(o.k, 1), nombre = s(o.mes, "MARZO"), dias = n(o.dias, MESES_DIAS[nombre] ?? 31), ini = n(o.inicio, 0);
+  const W = 770, cw = 110, ch = 86;
+  g.save(); g.translate(o.x, o.y); g.scale(k, k);
+  const filas = Math.ceil((dias + ini) / 7), H = 110 + filas * ch;
+  rect(p, -W / 2, -H, W, H, "#fbf7ee", 6);
+  rect(p, -W / 2, -H, W, 100, s(o.color, "#c0504a"), 6);
+  for (const x of [-250, 250]) p.ell(x, -H, 14, 24, "#9aa1a8", 3);
+  gordo(g, nombre, 0, -H + 52, 64, "#ffffff", 8);
+  const pos = (d: number): [number, number] => { const i = d - 1 + ini; return [-W / 2 + cw / 2 + (i % 7) * cw, -H + 100 + ch / 2 + Math.floor(i / 7) * ch]; };
+  // recorrido: días que se rellenan (de → a) desde la palabra `en`
+  const rec = o.recorre as { de: number; a: number; en?: En; dura?: number; color?: string } | undefined;
+  let hastaDia = 0;
+  if (rec) { const u = entre(c, rec.en ?? o.en, undefined, rec.dura ?? 2); hastaDia = rec.de + (rec.a - rec.de) * u; }
+  for (let d = 1; d <= dias; d++) {
+    const [x, y] = pos(d);
+    if (rec && d >= rec.de && d <= hastaDia) rect(p, x - cw / 2 + 6, y - ch / 2 + 6, cw - 12, ch - 12, s(rec.color, "#bfe3c4"), 0);
+    texto(g, `${d}`, x, y, 44, "#3a3440");
+  }
+  for (const m of (o.marcas as { dia: number; en?: En; color?: string; texto?: string; cruz?: boolean }[]) ?? []) {
+    const d = desde(c, m.en);
+    if (m.en !== undefined && d < 0) continue;
+    const u = m.en === undefined ? 1 : clamp(d / 0.35), [x, y] = pos(m.dia), col = m.color ?? "#c0392b";
+    const pts: P2[] = []; for (let i = 0; i <= 40 * u; i++) { const a = -1.6 + (i / 40) * Math.PI * 2.1; pts.push([x + Math.cos(a) * 50, y + Math.sin(a) * 38]); }
+    if (pts.length > 1) p.stroke(pts, 8, col);
+    if (m.cruz && u >= 1) { p.stroke([[x - 40, y - 34], [x + 40, y + 34]], 9, col); }
+    if (m.texto && u >= 1) {
+      g.save(); g.globalAlpha = m.en === undefined ? 1 : clamp((d - 0.3) / 0.2);
+      g.font = `40px "${FUENTE}", sans-serif`; const tw = g.measureText(m.texto).width + 30;
+      rect(p, x - tw / 2, y - 112, tw, 56, "#ffffff", 4);
+      g.fillStyle = col; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(m.texto, x, y - 82);
+      g.restore();
+    }
+  }
+  g.restore();
+};
+
+const autobus: Dibuja = (g, p, o, c) => {
+  // autobús urbano que entra o se va (de x a x2 entre `en` y `hasta2`)
+  const pr = o.sale === undefined ? 0 : entre(c, o.sale, o.hasta2, n(o.dura, 2)), x = o.x + (n(o.x2, o.x) - o.x) * pr, y = o.y, k = n(o.k, 1);
+  const bote = pr > 0 && pr < 1 ? Math.abs(Math.sin(c.t * 12)) * 3 : 0;
+  g.save(); g.translate(x, y - bote); g.scale(k, k);
+  forma(p, [[-330, -40], [-330, -330], [300, -330], [340, -260], [340, -40]], s(o.color, "#2f7f80"), 5, 500);
+  rect(p, -330, -110, 670, 26, "#f1efe9", 0);
+  for (let i = 0; i < 5; i++) ventana(p, -300 + i * 110, -300, 86, 110, "#cfe2e8", "#f1efe9", false);
+  rect(p, 250, -300, 70, 230, "#9fc3d6", 4); // puerta
+  rect(p, -200, -380, 300, 50, "#26242a", 3); texto(g, s(o.texto, "LÍNEA 5"), -50, -354, 34, "#f3d98a");
+  for (const r of [-220, 220]) { p.ell(r, -40, 50, 50, "#2a2830", 5); p.ell(r, -40, 20, 20, "#b9bcc2", 3); }
+  g.restore();
+};
+
+const escalera: Dibuja = (g, p, o, c) => {
+  // escalera mecánica que BAJA: los peldaños corren hacia abajo sin parar (de (x,y) abajo-izq. a (x2,y2) arriba-der.)
+  const x0 = o.x, y0 = o.y, x1 = n(o.x2, o.x + 900), y1 = n(o.y2, o.y - 560), N = 12, vel = n(o.vel, 0.5);
+  const dx = x1 - x0, dy = y1 - y0;
+  forma(p, [[x0 - 40, y0 + 40], [x1 + 40, y1 + 40], [x1 + 40, y1 + 140], [x0 - 40, y0 + 140]], "#8d949c", 5, 400);
+  for (let i = 0; i < N; i++) {
+    const u = ((i / N) - (c.t * vel) % 1 + 1) % 1, x = x0 + dx * u, y = y0 + dy * u;
+    forma(p, [[x - 50, y], [x + 50, y], [x + 50, y + 26], [x - 50, y + 26]], "#b9bcc2", 2.5, 80);
+    p.stroke([[x - 44, y + 6], [x + 44, y + 6]], 2, "#6c7079");
+  }
+  // pasamanos
+  p.band([[x0 - 70, y0 - 120], [x1 - 70, y1 - 120]], "#26242a", 16, 3);
+  g.globalAlpha = 0.25; forma(p, [[x0 - 70, y0 - 110], [x1 - 70, y1 - 110], [x1 - 70, y1 + 30], [x0 - 70, y0 + 30]], "#cfe8f0", 0); g.globalAlpha = 1;
+  if (o.flechas) for (let i = 0; i < 3; i++) { const u = ((c.t * 0.6 + i / 3) % 1); const x = x1 - dx * u + 120, y = y1 - dy * u - 40; gordo(g, "↓", x, y, 60, "#c0392b", 6); }
+};
+
+/** teléfono con la aplicación del banco: título, líneas, cifra grande, botón (que brilla en `pulsa`), interruptor
+ *  `cambia` [antes, después] en `en2`, aviso emergente `aviso` en `avisoEn` */
+const app: Dibuja = (g, p, o, c) => {
+  const k = n(o.k, 1);
+  g.save(); g.translate(o.x, o.y + Math.sin(c.t * 1.5) * 5); g.rotate(Math.sin(c.t) * 0.015); g.scale(k, k);
+  forma(p, caja(-200, -380, 400, 760), "#26242a", 7, 500);
+  rect(p, -176, -340, 352, 680, "#f4f6f2", 3);
+  rect(p, -176, -340, 352, 90, s(o.color, "#2f7f80"), 0); texto(g, s(o.cabecera, "Mi banco"), 0, -295, 44, "#ffffff");
+  texto(g, s(o.titulo, ""), 0, -200, 48);
+  const lineas = (o.lineas as string[]) ?? [];
+  lineas.forEach((l, i) => texto(g, l, 0, -145 + i * 50, 40, "#6c7079"));
+  if (o.grande) gordo(g, s(o.grande, ""), 0, -10 + lineas.length * 20, 76, s(o.grandeColor, "#2f7f80"), 6);
+  if (o.cambia) {
+    const [a, b] = o.cambia as [string, string], u = entre(c, o.en2, undefined, 0.4), y = 110;
+    rect(p, -150, y - 40, 300, 80, u > 0.5 ? "#e4f3e6" : "#fbe7e4", 3);
+    texto(g, u > 0.5 ? b : a, 0, y, 40, u > 0.5 ? "#3f9a5a" : "#c0392b");
+    if (u >= 1) gordo(g, "✓", 125, y - 40, 50, "#3f9a5a", 6);
+  }
+  if (o.boton) {
+    const pu = tras(c, o.pulsa), brilla = pu > 0 ? 0.5 + 0.5 * Math.sin(c.t * 10) : 0;
+    rect(p, -150, 200, 300, 90, pu > 0 ? mix(s(o.botonColor, "#3f9a5a"), "#ffffff", 0.25 * brilla) : s(o.botonColor, "#3f9a5a"), 4);
+    texto(g, s(o.boton, ""), 0, 245, 34, "#ffffff");
+    if (pu > 0 && o.dedo !== false) { const yy = 290 + 40 * Math.max(0, 1 - pu * 3); p.ell(40, yy, 34, 44, "#f1efe9", 4); }
+  }
+  rect(p, -60, 352, 120, 12, "#26242a", 0);
+  if (o.aviso) {
+    const d = tras(c, o.avisoEn);
+    if (d > 0) {
+      const u = Math.min(1, d / 0.25);
+      g.translate(0, -60 + (1 - u) * -200); g.globalAlpha = u;
+      rect(p, -190, -120, 380, 240, "#ffffff", 5);
+      const ls = s(o.aviso, "").split("|"); ls.forEach((l, i) => texto(g, l, 0, -70 + i * 42, 34));
+      rect(p, -160, 50, 140, 54, "#3f9a5a", 3); texto(g, "Sí", -90, 77, 34, "#ffffff");
+      rect(p, 20, 50, 140, 54, "#c0504a", 3); texto(g, "No", 90, 77, 34, "#ffffff");
+      if (tras(c, o.dice) > 0) { p.ell(90, 100, 30, 38, "#f1efe9", 4); }
+    }
+  }
+  g.restore();
+};
+
+const datafono: Dibuja = (g, p, o, c) => {
+  // datáfono: «¿A CUÁNTAS CUOTAS?» y la respuesta que aparece en `responde`
+  const k = n(o.k, 1);
+  g.save(); g.translate(o.x, o.y + Math.sin(c.t * 2) * 4); g.rotate(-0.06); g.scale(k, k);
+  forma(p, [[-170, -300], [170, -300], [190, 300], [-190, 300]], "#3a3d44", 6, 500);
+  rect(p, -140, -260, 280, 200, "#bfe3c4", 4);
+  texto(g, s(o.texto, "¿A CUÁNTAS"), 0, -205, 38, "#26242a"); texto(g, s(o.texto2, "CUOTAS?"), 0, -160, 38, "#26242a");
+  if (tras(c, o.responde) > 0) gordo(g, s(o.respuesta, "1"), 0, -100, 60, "#3f9a5a", 6);
+  for (let i = 0; i < 12; i++) rect(p, -130 + (i % 3) * 90, -20 + Math.floor(i / 3) * 70, 76, 54, i === 11 ? "#3f9a5a" : i === 9 ? "#c0504a" : "#d6cbb8", 3);
+  g.restore();
+};
+
+const tarjeta: Dibuja = (g, p, o, c) => {
+  // tarjeta de crédito grande con chip y brillo que pasa
+  const k = n(o.k, 1), giro = n(o.giro, -0.12) + Math.sin(c.t * 1.2) * 0.04;
+  g.save(); g.translate(o.x, o.y + Math.sin(c.t * 1.6) * 8); g.rotate(giro); g.scale(k, k);
+  forma(p, caja(-300, -190, 600, 380), s(o.color, "#2f5f6a"), 6, 600);
+  rect(p, -240, -80, 90, 70, "#e0b84a", 3); for (let i = 0; i < 3; i++) p.stroke([[-240, -60 + i * 20], [-150, -60 + i * 20]], 2, "#b8902a");
+  texto(g, "**** **** **** 2026", 0, 50, 46, "#f1efe9");
+  texto(g, s(o.nombre, ""), -150, 120, 34, "#f1efe9", "left");
+  p.ell(200, 120, 40, 40, "#c0504a", 0); p.ell(250, 120, 40, 40, "#e0a830", 0);
+  const b = (c.t * 0.5) % 1.6;
+  p.clip(caja(-300, -190, 600, 380), () => { g.globalAlpha = 0.35; forma(p, [[-300 + b * 800, -190], [-220 + b * 800, -190], [-380 + b * 800, 190], [-460 + b * 800, 190]], "#ffffff", 0); g.globalAlpha = 1; });
+  g.restore();
+};
+
+const barra: Dibuja = (g, p, o, c) => {
+  // barra de lo que debes: baja de `de` a `a` (sobre `total`) en la palabra `en`
+  const W = n(o.w, 900), total = n(o.total, 1000), u = entre(c, o.en, undefined, n(o.dura, 1)), v = n(o.de, total) + (n(o.a, total) - n(o.de, total)) * u;
+  rect(p, o.x - W / 2, o.y - 40, W, 80, "#fbf7ee", 5);
+  rect(p, o.x - W / 2 + 8, o.y - 32, Math.max(4, (W - 16) * (v / total)), 64, s(o.color, "#c0504a"), 0);
+  texto(g, s(o.texto, "LO QUE DEBES"), o.x - W / 2, o.y - 80, 60, s(o.tinta, "#fbf7ee"), "left");
+};
+
+const estrado: Dibuja = (g, p) => {
+  forma(p, caja(560, 520, 800, 340), "#4e3320", 5, 600); rect(p, 600, 560, 720, 60, "#6b4a32", 3);
+  rect(p, 760, 640, 400, 70, "#f1efe9", 3); texto(g, "TRIBUNAL SUPREMO", 960, 676, 44);
+};
 export const OBJETOS: Record<string, Dibuja> = {
+  estrado,
+  lavadora: lavadoraObj, mes, autobus, escalera, app, datafono, tarjeta, barra,
   carta, monton, cajafuerte, arbol, grafica, telefono, iconos, cesta, cartel, facturas, dinero, tacha, interroga,
   coche: cocheObj, tronco, pabellon, semilla, flecha, monedas, texto: sobreLetras, foco, calendario,
 };

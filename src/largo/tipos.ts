@@ -7,7 +7,9 @@ import { En, Sonido } from "../motor/tipos";
 
 export type Lugar =
   | "pueblo" | "camino" | "estacion" | "gasolinera" | "tienda" | "casa" | "banco" | "arbol" | "wallstreet"
-  | "despacho" | "mansion" | "salon" | "pizarra" | "duelo";
+  | "despacho" | "mansion" | "salon" | "pizarra" | "duelo"
+  // vídeo 2
+  | "electro" | "calle" | "centro" | "tribunal" | "partido";
 
 export type Quien =
   | "ronald" // Ronald Read mayor: pelo blanco, arrugas, abrigo con imperdibles
@@ -17,6 +19,7 @@ export type Quien =
   | "fuscone" // Richard Fuscone: traje marino y corbata roja
   | "tu" // el protagonista del canal
   | "abogado" | "vecina" | "enfermera" | "bibliotecaria" | "empresario" | "banquero" | "actor"
+  | "lucia" | "marcos" | "juez" | "vendedor" // vídeo 2
   | "gente"; // persona de relleno (cambia con `semilla`)
 
 export type Modo = "stand" | "stroll" | "sit" | "fall";
