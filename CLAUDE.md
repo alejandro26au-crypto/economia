@@ -87,6 +87,13 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   «Probar y comparar» y TikTok. SHORTS: 1.200-1.400 vistas cada uno (≈7.500 en total) contra 12 del largo: los Shorts
   dan el alcance pero casi nadie salta al largo → cada Short acaba en un cabo suelto que se resuelve en el largo, y el
   largo empieza con la misma imagen y cifra que Shorts y miniatura. El título publicado es «Limpiaba suelos y murió con 8 millones…».
+- PÚBLICO REAL (YouTube Studio, 30 nov 2026; sobre todo de los Shorts): Colombia 39,3 %, México 9,1 %, Argentina
+  4,2 %; hombres 63,3 %; 25-34 años 42,4 %. → Guiones pensando PRIMERO en Colombia (pesos, «¿a cuántas cuotas?»,
+  tasa de usura), luego México y Argentina; España como un país más. Protagonista de miniatura: hombre de 25-34.
+  Hora de publicar: tarde-noche de Colombia (ver `docs/publicacion.md`).
+- VÍDEO 2 (30 nov): guion v2.4 «El secreto de los 50 días gratis» APROBADO (`Textos/2 - El secreto de los 50 días
+  gratis.txt` + `.fuentes.md`, 7.956 caracteres). SIGUIENTE: voz del usuario (Fernando Martínez) → ficha → escenas
+  en `src/ideas/2.ts` → prueba → hoja → montar.
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
