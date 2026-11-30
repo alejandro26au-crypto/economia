@@ -20,7 +20,7 @@ YouTube thumbnail, 16:9, 1280x720. Flat 2D cartoon illustration, clean thick bla
 ## 2. Títulos (uno por miniatura, máx. 60 caracteres)
 - A (50 DÍAS GRATIS): **El secreto para tener 50 días gratis con tu tarjeta** (51)
 - B (¿QUÉ DÍA COMPRAS?): Misma tarjeta, misma compra: uno pagó 1.000 y otro 1.500 (56)
-- C (NO TOQUES ESTE BOTÓN): El botón de tu banco que te hace pagar el doble (49)
+- C (NO TOQUES ESTE BOTÓN): El botón de tu banco que te hace pagar el doble (47)
 - Reserva: Cómo usar tu tarjeta de crédito bien: 50 días gratis (52)
 
 ## 3. Descripción (corta)
