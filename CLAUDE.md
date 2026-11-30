@@ -77,6 +77,12 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   guardado en `docs/publicacion.md`: usarlo en TODOS los vídeos.
 - VÍDEO 1 PROGRAMADO por el usuario para el jueves 26 nov 2026 a las 18:30 (España), con miniaturas A, B y C de
   Nano Banana en «Probar y comparar». SIGUIENTE: ver sus datos (vidIQ, con créditos desde el 9 dic) y vídeo 2.
+- SHORTS/TIKTOK vídeo 1 (26 nov): 6 clips «Parte 1-6» con `python3 programa/clips.py 1` (vídeo horizontal en un
+  1080×1920 con gancho arriba y «PARTE N» abajo; lista en `Textos/1 - ….clips.json`; textos en el `.publicar.md`).
+  Uno al día a las 18:30, con «Vídeo relacionado» = vídeo largo. Descripciones cortas y etiquetas de búsquedas reales
+  (reglas en `docs/publicacion.md`). vidIQ: 120 créditos (se renuevan el 25 dic 2026).
+- SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
+  apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
   negros, borrosos, sin sonido); 5) borrador automático de escenas desde el guion; 6) piloto (candidato: «El efecto
   Cobra»).
