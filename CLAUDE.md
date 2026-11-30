@@ -94,8 +94,12 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   Colombia, Argentina, Chile, Perú, España). Protagonista de miniatura: hombre de 25-34. Hora: horario de América
   (ver `docs/publicacion.md`).
 - VÍDEO 2 (30 nov): guion v2.5 «El secreto de los 50 días gratis» APROBADO (`Textos/2 - El secreto de los 50 días
-  gratis.txt` + `.fuentes.md`, 7.896 caracteres, v2.6 con puntuación para la voz). SIGUIENTE: voz del usuario (Fernando Martínez) → ficha → escenas
-  en `src/ideas/2.ts` → prueba → hoja → montar.
+  gratis.txt` + `.fuentes.md`, 7.896 caracteres, v2.6 con puntuación para la voz). Voz recibida (8 min 32 s) →
+  escenas en `src/ideas/2.ts` (143 planos, inicios por NÚMERO de palabra) con escenarios nuevos (electro, calle con
+  parada y cajero, centro con escalera mecánica, tribunal, partido) y objetos nuevos (lavadora, mes = calendario con
+  marcas y días que se rellenan, autobus con `sale`, escalera que baja, app = teléfono con pantallas, datafono,
+  tarjeta, barra, estrado). Ficha `.json`, `.publicar.md` (A/B/C, títulos, etiquetas) y `.clips.json` (6 partes que
+  acaban en pregunta abierta). Montaje: `canal montar 2` + `python3 programa/clips.py 2`.
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
