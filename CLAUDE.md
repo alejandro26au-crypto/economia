@@ -126,6 +126,10 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   cifra). La identificación en «tú» va DESPUÉS, en UNA frase, hacia el segundo 5-10. Nada de planos genéricos al
   inicio. Cada salto atrás en el tiempo («vamos al principio») lleva una pregunta abierta. Regla de los 8 s: si en
   8 s no se ha visto la promesa de la miniatura, el gancho se rehace. Detalle en `docs/analisis-video-1.md`.
+- **EL ESPECTADOR SE VE DENTRO DEL VÍDEO (usuario, 30 nov 2026):** narrar muy cercano, como si la historia le pasara
+  a él: escenas en «tú» de su vida diaria (abres la app del banco en enero, llega el día 15 sin dinero, te salta el
+  mensaje de «¿quieres aplazarlo?»), preguntas «¿te suena?», y personajes con sueldo normal «como el tuyo». Los
+  personajes inventados se presentan como espejo del espectador («seguro que te reconoces en alguno de los dos»).
 - **Tono EFUSIVO** como el de los shorts: frases cortas, exclamaciones, preguntas al espectador y comparaciones con su
   vida (su sueldo, su alquiler, su banco, su hipoteca).
 - **FÓRMULA DEL CANAL (aprobada por el usuario, 25 nov 2026; modelo: `Textos/ensayo - El efecto cobra.txt`;
