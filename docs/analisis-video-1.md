@@ -12,7 +12,8 @@ Publicado el jueves 26 nov 2026 a las 18:30. Datos de YouTube Studio (capturas d
 | Hype | 0 |
 | Impresiones, CTR, fuentes de tráfico | PENDIENTE (captura de «Alcance») |
 | Miniatura ganadora A/B/C | PENDIENTE (captura de «Probar y comparar») |
-| Shorts y TikTok «Parte 1-6» | PENDIENTE |
+| Shorts «Parte 1-6» | entre 1.200 y 1.400 vistas cada uno (dato del usuario, 30 nov) |
+| TikTok | PENDIENTE |
 
 Con 12 vistas, cada persona es un 8 % de la curva. Las conclusiones son pistas, no leyes; se confirman con el vídeo 2.
 
@@ -55,5 +56,20 @@ Leída de la captura (100 % = 12 personas):
 5. **Probar el gancho con la regla de los 8 segundos:** si en 8 s no se ha visto la promesa de la miniatura, se
    rehace.
 
+## Shorts contra vídeo largo (30 nov)
+- Los 6 Shorts suman unas **7.000-8.000 vistas**; el vídeo largo, **12**. Los Shorts SÍ llegan a la gente, pero casi
+  nadie salta al largo (menos de 1 de cada 500).
+- Que todos tengan 1.200-1.400 indica que YouTube los prueba con el mismo grupo inicial y ninguno «despega» todavía.
+- El largo y los Shorts tienen públicos distintos: el del Short no busca 8 minutos. Para que salte, el Short tiene que
+  acabar con una pregunta SIN resolver que solo se responde en el largo, y el largo tiene que empezar justo con eso
+  (si abre con algo distinto, el que viene del Short se va: encaja con la caída de los primeros 8 s).
+
+## Lecciones de los Shorts (pasan a CLAUDE.md)
+1. Cada Short acaba en un CABO SUELTO («…y lo que encontraron en su caja nadie lo esperaba») y el texto dice «la
+   historia entera, en el vídeo relacionado».
+2. El largo empieza con la misma imagen y la misma cifra que los Shorts y la miniatura.
+3. Seguir haciendo 6 Shorts por vídeo: hoy son el 99 % del alcance del canal.
+
 ## Pendiente de este análisis
-- Capturas de «Alcance» (impresiones, CTR, fuentes de tráfico), «Probar y comparar» y vistas de los Shorts/TikTok.
+- Capturas de «Alcance» (impresiones, CTR, fuentes de tráfico), «Probar y comparar», vistas de TikTok y cuál de los
+  6 Shorts tuvo más vistas y más «visto vs. deslizado».

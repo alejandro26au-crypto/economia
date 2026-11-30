@@ -84,7 +84,9 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
 - ANÁLISIS VÍDEO 1 (30 nov, rama `claude/relaxed-archimedes-ci4cnc`): 12 vistas en 4 días, duración media 0:39
   (8 %). 8 de 12 se van antes del segundo 8 (el arranque no enseñaba lo de la miniatura); quien pasa del 19 se
   queda hasta el 1:06. `docs/analisis-video-1.md` + `docs/mapa-tiempos-video-1.md`. Faltan capturas de Alcance,
-  «Probar y comparar» y Shorts/TikTok. El título publicado es «Limpiaba suelos y murió con 8 millones…».
+  «Probar y comparar» y TikTok. SHORTS: 1.200-1.400 vistas cada uno (≈7.500 en total) contra 12 del largo: los Shorts
+  dan el alcance pero casi nadie salta al largo → cada Short acaba en un cabo suelto que se resuelve en el largo, y el
+  largo empieza con la misma imagen y cifra que Shorts y miniatura. El título publicado es «Limpiaba suelos y murió con 8 millones…».
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
