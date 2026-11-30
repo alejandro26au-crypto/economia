@@ -12,15 +12,15 @@ Variante B (el contraste):
 ```
 YouTube thumbnail, 16:9, 1280x720. Flat 2D cartoon illustration, clean thick black outlines, muted flat colors, background split in two: left warm beige with sunlight, right cold grey-blue with rain. Left: a calm smiling young woman with curly brown hair and a sleeveless teal t-shirt, holding a credit card, a green "1.000" tag above her. Right: a stressed young man with black quiff hair and a sleeveless orange t-shirt, sweating, holding the same credit card, a red "1.500" tag above him and unpaid bills flying around. Both characters big, faces large. Big bold text "¿QUÉ DÍA COMPRAS?" in bright yellow with a thick black outline, centered at the top. Keep the character style of the reference image. High contrast, readable at small size. No other text, no watermark, no logos.
 ```
-Variante C (la metáfora: la escalera que baja):
+Variante C (el botón trampa; cambiada el 30 nov a petición del usuario):
 ```
-YouTube thumbnail, 16:9, 1280x720. Flat 2D cartoon illustration, clean thick black outlines, muted flat colors, simple dark purple background. Close-up of a young man with a big round head, big worried eyes, black quiff hair, sleeveless orange t-shirt, running up a shopping-mall escalator that goes DOWN (red arrows pointing down on the steps), holding a credit card in one hand. His face is very big, about one third of the image, on the left; the escalator goes from bottom left to top right. Big bold text "SUBES Y NO AVANZAS" in bright yellow with a thick black outline, top right, and under it smaller white text "PAGO MÍNIMO" with a black outline. Keep the character style of the reference image. High contrast, readable at small size. No other text, no watermark, no logos.
+YouTube thumbnail, 16:9, 1280x720. Flat 2D cartoon illustration, clean thick black outlines, muted flat colors, simple dark navy background with a soft red glow. A huge smartphone on the right showing a bank app with one big glowing green button that says "PAGA SOLO 30" and a finger about to press it. On the left, a young man with a big round head, big shocked eyes, black quiff hair and a sleeveless orange t-shirt, raising one hand as if shouting "stop". His face is very big, about one third of the image. Big bold text "NO TOQUES ESTE BOTÓN" in bright yellow with a thick black outline, at the top. Keep the character style of the reference image. High contrast, readable at small size. No other text, no watermark, no logos.
 ```
 
 ## 2. Títulos (uno por miniatura, máx. 60 caracteres)
 - A (50 DÍAS GRATIS): **El secreto para tener 50 días gratis con tu tarjeta** (51)
 - B (¿QUÉ DÍA COMPRAS?): Misma tarjeta, misma compra: uno pagó 1.000 y otro 1.500 (56)
-- C (SUBES Y NO AVANZAS): El error con la tarjeta de crédito que casi todos cometen (57)
+- C (NO TOQUES ESTE BOTÓN): El botón de tu banco que te hace pagar el doble (49)
 - Reserva: Cómo usar tu tarjeta de crédito bien: 50 días gratis (52)
 
 ## 3. Descripción (corta)
