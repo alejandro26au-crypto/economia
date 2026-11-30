@@ -105,7 +105,14 @@ export const Largo: React.FC<PropsShort> = (props) => {
     const a: Cam = e.a ?? [e.cam[0], e.cam[1], e.cam[2] * 1.08];
     const u = Easing.inOut(Easing.cubic)(clamp(t / Math.max(0.5, dur)));
     let cx = e.cam[0] + (a[0] - e.cam[0]) * u, cy = e.cam[1] + (a[1] - e.cam[1]) * u, z = e.cam[2] + (a[2] - e.cam[2]) * u;
-    z *= 1 + 0.045 * Math.exp(-t * 7); // asentamiento al cortar
+    // cambio de toma en el MISMO escenario: la cámara viaja suave desde donde acabó la toma anterior (sin corte seco
+    // ni sonido); al cambiar de escenario, iris de tinta y un ligero asentamiento
+    const prev = plan[k - 1], DESLIZA = 0.7;
+    if (prev && prev.e.lugar === e.lugar && t < DESLIZA) {
+      const pa: Cam = prev.e.a ?? [prev.e.cam[0], prev.e.cam[1], prev.e.cam[2] * 1.08];
+      const v = Easing.inOut(Easing.cubic)(clamp(t / DESLIZA));
+      cx = pa[0] + (cx - pa[0]) * v; cy = pa[1] + (cy - pa[1]) * v; z = pa[2] + (z - pa[2]) * v;
+    } else z *= 1 + 0.03 * Math.exp(-t * 7); // asentamiento al cambiar de escenario
     cx += Math.sin(gt * 0.7) * 6; cy += Math.sin(gt * 0.9 + 1) * 4; // respiración de la cámara
     let sx = 0, sy = 0;
     for (const gp of e.golpes ?? []) {
@@ -193,9 +200,11 @@ export const Largo: React.FC<PropsShort> = (props) => {
     const out: { f: number; s: Sonido; vol: number }[] = [];
     plan.forEach((pl, i) => {
       const T = (en: En) => { try { return Math.round(props.palabras[indicePalabra(props.palabras, en, pl.base)].ini * FPS); } catch { return pl.ini; } };
-      if (i > 0) out.push({ f: pl.ini, s: pl.e.lugar !== plan[i - 1].e.lugar ? "whoosh2" : (["whoosh1", "whoosh3"] as Sonido[])[i % 2], vol: pl.e.lugar !== plan[i - 1].e.lugar ? 0.45 : 0.25 });
-      for (const r of pl.e.rotulos ?? []) { out.push({ f: T(r.en), s: "pop", vol: 0.3 }); if (r.cuenta) out.push({ f: T(r.en) + Math.round((r.cuenta.dura ?? 1.6) * FPS), s: "ding", vol: 0.3 }); }
-      for (const gp of pl.e.golpes ?? []) out.push({ f: T(gp.en), s: "golpe", vol: 0.45 });
+      // SONIDOS CON MESURA (regla del usuario, 30 nov 2026): nada en los cambios de toma ni en los rótulos; solo un
+      // «whoosh» suave al cambiar de escenario, un «ding» cuando una cifra termina de crecer y los golpes de zoom
+      if (i > 0 && pl.e.lugar !== plan[i - 1].e.lugar) out.push({ f: pl.ini, s: "whoosh2", vol: 0.22 });
+      for (const r of pl.e.rotulos ?? []) if (r.cuenta) out.push({ f: T(r.en) + Math.round((r.cuenta.dura ?? 1.6) * FPS), s: "ding", vol: 0.22 });
+      for (const gp of pl.e.golpes ?? []) out.push({ f: T(gp.en), s: "golpe", vol: 0.3 });
       for (const so of pl.e.sonidos ?? []) out.push({ f: T(so.en), s: so.s, vol: so.vol ?? 0.4 });
     });
     return out.filter((x) => x.f >= 0);

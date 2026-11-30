@@ -205,6 +205,11 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
 - **MOVIMIENTO Y VARIEDAD (usuario, 25 nov 2026):** nada plano en un mismo sitio. Cambio de escena o de toma según
   cada frase o idea del guion (plano general, medio, detalle del objeto, reacción), varios escenarios por vídeo
   (los que pida la historia), personajes que se mueven (andan, se sientan, señalan, cogen cosas) y cámara viva.
+- **SONIDOS CON MESURA Y CÁMARA PROFESIONAL (usuario, 30 nov 2026):** nada de efectos en cada cambio de toma ni en
+  cada rótulo. Solo: «whoosh» suave al cambiar de ESCENARIO, «ding» cuando una cifra termina de crecer, el golpe de
+  los golpes de zoom (pocos) y los `sonidos` puestos a mano cuando la historia lo pida. Los cambios de toma dentro
+  del mismo escenario se hacen con la cámara: viaja suave (0,7 s) desde donde acabó la toma anterior
+  (`src/largo/Largo.tsx`). Diseñar las tomas seguidas para que ese viaje tenga sentido (de plano general a detalle…).
 - **SIN SUBTÍTULOS EN EL VÍDEO (usuario, 25 nov 2026):** como Zenn, Dalio o Los Ecomonos, el vídeo final va sin
   subtítulos quemados; se genera un `.srt` con el texto exacto y los tiempos de la voz para subirlo a YouTube (CC).
   En las pruebas sin voz se pueden poner subtítulos solo para entender el ritmo.
