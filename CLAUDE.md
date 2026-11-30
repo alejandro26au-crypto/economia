@@ -81,7 +81,11 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   1080×1920 con gancho arriba y «PARTE N» abajo; lista en `Textos/1 - ….clips.json`; textos en el `.publicar.md`).
   Uno al día a las 18:30, con «Vídeo relacionado» = vídeo largo. Descripciones cortas y etiquetas de búsquedas reales
   (reglas en `docs/publicacion.md`). vidIQ: 120 créditos (se renuevan el 25 dic 2026).
-- SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
+- ANÁLISIS VÍDEO 1 (30 nov, rama `claude/relaxed-archimedes-ci4cnc`): 12 vistas en 4 días, duración media 0:39
+  (8 %). 8 de 12 se van antes del segundo 8 (el arranque no enseñaba lo de la miniatura); quien pasa del 19 se
+  queda hasta el 1:06. `docs/analisis-video-1.md` + `docs/mapa-tiempos-video-1.md`. Faltan capturas de Alcance,
+  «Probar y comparar» y Shorts/TikTok. El título publicado es «Limpiaba suelos y murió con 8 millones…».
+- (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
   negros, borrosos, sin sonido); 5) borrador automático de escenas desde el guion; 6) piloto (candidato: «El efecto
@@ -114,11 +118,18 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   llega un imprevisto que te deja a cero». Usarlas en el GANCHO (las primeras palabras), al volver de cada giro y en
   el cierre, y quitar la culpa SOLO cuando el tema lo pida («no es que seas malo con el dinero: el sistema está hecho así»). La historia real
   del vídeo se conecta siempre con eso que siente el espectador.
+- **LOS 3 PRIMEROS SEGUNDOS = LA MINIATURA (datos del vídeo 1, 30 nov 2026: 8 de 12 espectadores se fueron antes
+  del segundo 8 porque el vídeo abría con un salón y una frase general, y el conserje de la miniatura no salía hasta
+  el segundo 11).** La primera imagen y la primera frase enseñan lo que promete la miniatura (personaje, objeto,
+  cifra). La identificación en «tú» va DESPUÉS, en UNA frase, hacia el segundo 5-10. Nada de planos genéricos al
+  inicio. Cada salto atrás en el tiempo («vamos al principio») lleva una pregunta abierta. Regla de los 8 s: si en
+  8 s no se ha visto la promesa de la miniatura, el gancho se rehace. Detalle en `docs/analisis-video-1.md`.
 - **Tono EFUSIVO** como el de los shorts: frases cortas, exclamaciones, preguntas al espectador y comparaciones con su
   vida (su sueldo, su alquiler, su banco, su hipoteca).
 - **FÓRMULA DEL CANAL (aprobada por el usuario, 25 nov 2026; modelo: `Textos/ensayo - El efecto cobra.txt`;
   sale de los análisis de Zenn, Dalio y Los Ecomonos en `docs/`).** Sustituye a la estructura anterior:
-  1. IDENTIFICACIÓN (0-15 s): frase en «tú» sobre lo que vive, quiere o le preocupa al espectador. Quitarle la
+  0. (desde el 30 nov) GANCHO = MINIATURA en los 3 primeros segundos (ver regla de arriba); luego:
+  1. IDENTIFICACIÓN (5-15 s): frase en «tú» sobre lo que vive, quiere o le preocupa al espectador. Quitarle la
      culpa («no eres tú») SOLO si el tema lo pide (deudas, no llegar a fin de mes…). En temas de ahorro, inversión
      o trucos, la identificación es su deseo o su duda («quieres que tu dinero crezca, pero no sabes por dónde
      empezar»). El canal tratará temas variados: historias, ahorro, inversión, consejos.
@@ -144,7 +155,8 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   Banco Mundial, hemerotecas, libros de historia económica). Lo cómico es dramatización; las cifras, nunca.
 - **REVISIÓN OBLIGATORIA DE CADA GUION (usuario, 25 nov 2026):** antes de enseñarlo, comprobar punto por punto
   que cumple la FÓRMULA DEL CANAL y apuntar el resultado al enseñarlo. Lista:
-  1. ¿Las PRIMERAS palabras son una frase en «tú» de identificación? ¿Culpa quitada solo si el tema lo pide?
+  0. ¿La PRIMERA imagen y la PRIMERA frase enseñan lo que promete la miniatura (en 3 s)?
+  1. ¿Hay una frase en «tú» de identificación hacia el segundo 5-10? ¿Culpa quitada solo si el tema lo pide?
   2. ¿Hay UNA metáfora que une todo el vídeo y una frase mantra repetida 4-6 veces?
   3. ¿La promesa útil tiene un DATO concreto, suena sutil (no a cebo) y se entrega al final?
   4. ¿Historias reales con un giro cada 1-2 min («y aún es peor…»), contadas con PERSONAS y no con listas de cifras?
