@@ -93,8 +93,8 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   cualquier país (fecha de corte, «¿a cuántas cuotas?») y, cuando algo cambia por país, nombrar varios (México,
   Colombia, Argentina, Chile, Perú, España). Protagonista de miniatura: hombre de 25-34. Hora: horario de América
   (ver `docs/publicacion.md`).
-- VÍDEO 2 (30 nov): guion v2.4 «El secreto de los 50 días gratis» APROBADO (`Textos/2 - El secreto de los 50 días
-  gratis.txt` + `.fuentes.md`, 7.956 caracteres). SIGUIENTE: voz del usuario (Fernando Martínez) → ficha → escenas
+- VÍDEO 2 (30 nov): guion v2.5 «El secreto de los 50 días gratis» APROBADO (`Textos/2 - El secreto de los 50 días
+  gratis.txt` + `.fuentes.md`, 7.986 caracteres). SIGUIENTE: voz del usuario (Fernando Martínez) → ficha → escenas
   en `src/ideas/2.ts` → prueba → hoja → montar.
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
