@@ -88,9 +88,11 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   dan el alcance pero casi nadie salta al largo → cada Short acaba en un cabo suelto que se resuelve en el largo, y el
   largo empieza con la misma imagen y cifra que Shorts y miniatura. El título publicado es «Limpiaba suelos y murió con 8 millones…».
 - PÚBLICO REAL (YouTube Studio, 30 nov 2026; sobre todo de los Shorts): Colombia 39,3 %, México 9,1 %, Argentina
-  4,2 %; hombres 63,3 %; 25-34 años 42,4 %. → Guiones pensando PRIMERO en Colombia (pesos, «¿a cuántas cuotas?»,
-  tasa de usura), luego México y Argentina; España como un país más. Protagonista de miniatura: hombre de 25-34.
-  Hora de publicar: tarde-noche de Colombia (ver `docs/publicacion.md`).
+  4,2 %; hombres 63,3 %; 25-34 años 42,4 %. → REGLA DEL USUARIO (30 nov): tener en cuenta estos datos pero hablarle a
+  TODO el público hispano (no centrarse en un país): cifras sin moneda, palabras neutras, ejemplos que valgan en
+  cualquier país (fecha de corte, «¿a cuántas cuotas?») y, cuando algo cambia por país, nombrar varios (México,
+  Colombia, Argentina, Chile, Perú, España). Protagonista de miniatura: hombre de 25-34. Hora: horario de América
+  (ver `docs/publicacion.md`).
 - VÍDEO 2 (30 nov): guion v2.4 «El secreto de los 50 días gratis» APROBADO (`Textos/2 - El secreto de los 50 días
   gratis.txt` + `.fuentes.md`, 7.956 caracteres). SIGUIENTE: voz del usuario (Fernando Martínez) → ficha → escenas
   en `src/ideas/2.ts` → prueba → hoja → montar.

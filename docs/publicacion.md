@@ -79,7 +79,7 @@ Latinoamérica (euros y dólares). Nada de nombres propios que nadie busca. Máx
   real). Revisarlo si algún vídeo usa voz o imagen realista de una persona real.
 - Pantalla final (últimos 20 s): «vídeo recomendado» + botón de suscribirse.
 - No es contenido para niños.
-- Hora (cambiada el 30 nov 2026: el público es sobre todo de Colombia, México y Argentina): entre las 17:00 y las
+- Hora (cambiada el 30 nov 2026: la mayoría del público está en América: Colombia, México, Argentina…): entre las 17:00 y las
   19:00 de Colombia (= 16:00-18:00 México centro, 19:00-21:00 Argentina, 23:00-01:00 España); jueves a domingo.
 - Miniaturas: el público es 63 % hombres de 25-34 años → el personaje grande de la miniatura, preferiblemente un hombre
   joven (o la pareja hombre/mujer en las de contraste).
