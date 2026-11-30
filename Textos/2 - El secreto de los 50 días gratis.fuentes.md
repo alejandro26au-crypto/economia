@@ -12,3 +12,6 @@
 | En muchos bancos se puede elegir o cambiar la fecha de pago | Comprobada en general (depende del banco) | — |
 | 1 % de devolución; 800 €/mes → ≈ 96 €/año | Ejemplo (calculado) | — |
 | Lucía y Marcos, la lavadora | Dramatización (personajes inventados) | — |
+| En algunos países de Latinoamérica el interés de las tarjetas es más alto que en España | Comprobada en general (México: tasa efectiva media de no totaleros ≈ 36,7 % a dic 2025 según un blog que cita a Banxico; CAT ponderado 52,44 % en jun 2025) | https://www.banxico.org.mx/publicaciones-y-prensa/rib-tarjetas-de-credito/ |
+| Reclamar en México ante la Condusef | Comprobada (organismo oficial de defensa del usuario de servicios financieros) | https://www.condusef.gob.mx |
+| Moneda: la voz dice «mil» sin moneda; rótulos «1.000 € / $1.000» | Decisión del usuario (30 nov) | — |

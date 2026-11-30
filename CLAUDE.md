@@ -130,6 +130,12 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   a él: escenas en «tú» de su vida diaria (abres la app del banco en enero, llega el día 15 sin dinero, te salta el
   mensaje de «¿quieres aplazarlo?»), preguntas «¿te suena?», y personajes con sueldo normal «como el tuyo». Los
   personajes inventados se presentan como espejo del espectador («seguro que te reconoces en alguno de los dos»).
+- **MONEDA PARA ESPAÑA Y LATINOAMÉRICA (usuario, 30 nov 2026):** en los guiones prácticos, la voz dice la cifra SIN
+  moneda («mil», «treinta al mes») después de UNA frase que lo aclara («mil euros, mil dólares… da igual tu moneda:
+  la cuenta es la misma»); lo universal se cuenta en días y porcentajes. Los rótulos en pantalla llevan las dos
+  monedas («1.000 € / $1.000»). Lo que solo pasa en España se dice «en España» y se añade su equivalente en
+  Latinoamérica (p. ej. reclamar ante la Condusef en México). Palabras neutras: teléfono (no móvil), «no te alcanza»
+  (no «vas justo» ni «te pilla»), viaje (no billete). En historias reales, la moneda original de la historia.
 - **Tono EFUSIVO** como el de los shorts: frases cortas, exclamaciones, preguntas al espectador y comparaciones con su
   vida (su sueldo, su alquiler, su banco, su hipoteca).
 - **FÓRMULA DEL CANAL (aprobada por el usuario, 25 nov 2026; modelo: `Textos/ensayo - El efecto cobra.txt`;
