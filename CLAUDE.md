@@ -100,6 +100,10 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   marcas y días que se rellenan, autobus con `sale`, escalera que baja, app = teléfono con pantallas, datafono,
   tarjeta, barra, estrado). Ficha `.json`, `.publicar.md` (A/B/C, títulos, etiquetas) y `.clips.json` (6 partes que
   acaban en pregunta abierta). Montaje: `canal montar 2` + `python3 programa/clips.py 2`.
+- VÍDEO 2 MONTADO (30 nov): `Vídeos listos/2 - El secreto de los 50 días gratis (6959).mp4` (8 min 33 s, 143 planos,
+  sin subtítulos, sonidos con mesura) + `.srt` + `Vídeos listos/2 - clips/Parte 1-6.mp4`. SIGUIENTE: el usuario saca
+  las miniaturas A/B/C en Nano Banana y publica; luego ver datos del vídeo 2 (retención de los primeros 30 s y si
+  los Shorts llevan gente al largo).
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
