@@ -102,7 +102,8 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   acaban en pregunta abierta). Montaje: `canal montar 2` + `python3 programa/clips.py 2`.
 - VÍDEO 2 MONTADO (30 nov): `Vídeos listos/2 - El secreto de los 50 días gratis (6959).mp4` (8 min 33 s, 143 planos,
   sin subtítulos, sonidos con mesura) + `.srt` + `Vídeos listos/2 - clips/Parte 1-6.mp4`. SIGUIENTE: el usuario saca
-  las miniaturas A/B/C en Nano Banana y publica; luego ver datos del vídeo 2 (retención de los primeros 30 s y si
+  las miniaturas A/B/C en Nano Banana (HECHAS 1 dic: `Vídeos listos/2 - miniatura A/B/C.jpg`; la primera C, con mucho
+  texto y promesas que el vídeo no cumple, se descartó) y publica (propuesto: jueves 3 dic, 18:00 Colombia); luego ver datos del vídeo 2 (retención de los primeros 30 s y si
   los Shorts llevan gente al largo).
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
