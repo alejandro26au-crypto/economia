@@ -105,6 +105,9 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   las miniaturas A/B/C en Nano Banana (HECHAS 1 dic: `Vídeos listos/2 - miniatura A/B/C.jpg`; la primera C, con mucho
   texto y promesas que el vídeo no cumple, se descartó) y publica (propuesto: jueves 3 dic, 18:00 Colombia); luego ver datos del vídeo 2 (retención de los primeros 30 s y si
   los Shorts llevan gente al largo).
+- VÍDEO 2 PUBLICADO (3 dic): 4 vistas (dato del usuario; falta «Alcance»). PLAN DE MEJORA en `docs/plan-mejora.md`:
+  diagnóstico por impresiones/CTR/retención, Shorts VERTICALES nativos (no el horizontal con franjas), títulos que
+  la gente busca, serie fija, 1 largo/semana + 1 Short/día. SIGUIENTE: capturas del vídeo 2 → vídeo 3.
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
