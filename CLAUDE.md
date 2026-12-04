@@ -108,6 +108,10 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
 - VÍDEO 2 PUBLICADO (3 dic): 4 vistas (dato del usuario; falta «Alcance»). PLAN DE MEJORA en `docs/plan-mejora.md`:
   diagnóstico por impresiones/CTR/retención, Shorts VERTICALES nativos (no el horizontal con franjas), títulos que
   la gente busca, serie fija, 1 largo/semana + 1 Short/día. SIGUIENTE: capturas del vídeo 2 → vídeo 3.
+- ANÁLISIS VÍDEO 2 (5 dic, `docs/analisis-video-2.md`): 5 vistas en ~2 días, duración media 1:50 (21 %; vídeo 1:
+  0:39, 8 %) → abrir con la miniatura FUNCIONA. El problema ahora es de IMPRESIONES (YouTube casi no lo enseña):
+  prioridad a títulos que se buscan y Shorts. Faltan «Alcance», «Probar y comparar» y vistas de los Shorts.
+  Shorts verticales nativos: `./canal vertical N` (prueba con la Parte 4 del vídeo 2, pendiente del visto bueno).
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
