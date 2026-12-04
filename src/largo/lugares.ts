@@ -8,6 +8,7 @@ export const ANCHO_LUGAR: Record<Lugar, number> = {
   pueblo: 3840, camino: 1920, estacion: 1920, gasolinera: 1920, tienda: 2400, casa: 1920, banco: 1920, arbol: 1920,
   wallstreet: 2400, despacho: 1920, mansion: 2400, salon: 1920, pizarra: 1920, duelo: 1920,
   electro: 2400, calle: 2400, centro: 1920, tribunal: 1920, partido: 1920,
+  ladera: 2400, universidad: 1920,
 };
 type Pinta = (g: G, p: Pen, t: number) => void;
 
@@ -394,6 +395,44 @@ const partido: Pinta = (g, p, t) => {
   p.band([[960, 0], [960, 1080]], "#f1efe9", 16, 4);
 };
 
-export const LUGARES: Record<Lugar, Pinta> = { pueblo, camino, estacion, gasolinera, tienda, casa, banco, arbol, wallstreet, despacho, mansion, salon, pizarra, duelo, electro, calle, centro, tribunal, partido };
+const ladera: Pinta = (g, p, t) => {
+  // VÍDEO 3: ladera nevada de invierno. La bola de deudas baja desde la loma de la izquierda hacia la llanura (y = 860)
+  degradado(g, 0, 0, 2400, 860, "#a9bccd", "#dfe6ea");
+  nubes(p, t, 2400, 90, 81, 6, "#eef2f4");
+  colinas(p, 0, 2400, 560, 70, "#c6d3dc", 21);
+  for (let i = 0; i < 9; i++) arbolito(p, 1000 + i * 160 + rnd(82, i) * 60, 600 + rnd(83, i) * 30, 0.42, "#4c6a5a", true, t);
+  // la loma (de arriba a la izquierda hasta el suelo)
+  forma(p, [[0, 300], [180, 300], [520, 520], [900, 760], [1150, 860], [0, 860]], "#f4f7f8", 4, 900);
+  for (let i = 0; i < 5; i++) arbolito(p, 60 + i * 110, 330 + i * 70, 0.5, "#3f5f4f", true, t);
+  rect(p, 0, 860, 2400, 220, "#f4f7f8", 0); p.stroke([[1150, 860], [2400, 860]], 4);
+  for (let i = 0; i < 40; i++) p.stroke([[rnd(84, i) * 2400, 900 + rnd(85, i) * 160], [rnd(84, i) * 2400 + 60, 900 + rnd(85, i) * 160]], 2, "#d2dde4");
+  // valla y cabaña a la derecha
+  for (let x = 1500; x < 2350; x += 70) rect(p, x, 780, 14, 80, "#8a6a4a", 2);
+  p.stroke([[1500, 800], [2350, 800]], 6, "#8a6a4a"); p.stroke([[1500, 830], [2350, 830]], 6, "#8a6a4a");
+  rect(p, 2000, 560, 300, 220, "#9c5a3c"); forma(p, [[1970, 570], [2330, 570], [2150, 450]], "#f4f7f8", 4, 300); ventana(p, 2060, 620, 70, 70, "#f3d98a");
+  // copos que caen
+  for (let i = 0; i < 70; i++) { const y = ((t * (40 + rnd(86, i) * 40) + rnd(87, i) * 1080) % 1080), x = rnd(88, i) * 2400 + Math.sin(t + i) * 20; p.dot(x, y, 3 + rnd(89, i) * 3, "#ffffff"); }
+};
+
+const universidad: Pinta = (g, p) => {
+  // VÍDEO 3: despacho de investigadores de una universidad: estanterías de carpetas, pizarra con gráficas y una mesa con papeles
+  degradado(g, 0, 0, 1920, 860, "#d9cfb8", "#c9bea4");
+  // pizarra verde con una gráfica escalonada
+  rect(p, 620, 120, 760, 400, "#3e5a4a"); rect(p, 600, 100, 800, 440, "rgba(0,0,0,0)", 10);
+  const pts: [number, number][] = [[660, 460]]; for (let i = 1; i <= 6; i++) { pts.push([660 + i * 110, 460 - (i - 1) * 50]); pts.push([660 + i * 110, 460 - i * 50]); }
+  p.stroke(pts, 5, "#f1efe9"); texto(g, "6.000", 760, 170, 50, "#f1efe9");
+  // estanterías con carpetas a los lados
+  for (const x0 of [80, 1480]) {
+    rect(p, x0, 120, 360, 640, "#7a5638");
+    for (let f = 0; f < 4; f++) { rect(p, x0 + 10, 140 + f * 155, 340, 12, "#5e3d24", 2); for (let i = 0; i < 7; i++) rect(p, x0 + 20 + i * 46, 152 + f * 155 - 120 + 120 - 110, 38, 110, ["#c0504a", "#3f6fb5", "#d9a441", "#5d7a3a", "#ecebe6", "#6e5a9c", "#d0703a"][(i + f) % 7], 2.5); }
+  }
+  tablas(p, 0, 1920, 860, 1080, "#8a6a4a", 130);
+  // mesa con papeles y lámpara
+  forma(p, caja(640, 700, 640, 40), "#5e3d24", 4, 600); rect(p, 680, 740, 30, 120, "#4e3320", 3); rect(p, 1210, 740, 30, 120, "#4e3320", 3);
+  for (let i = 0; i < 5; i++) rect(p, 700 + i * 70, 670 - i * 6, 110, 34, "#fbf7ee", 2);
+  p.stroke([[1180, 700], [1180, 600], [1130, 560]], 6); forma(p, [[1100, 560], [1170, 540], [1160, 600]], "#d9a441", 3, 80);
+};
+
+export const LUGARES: Record<Lugar, Pinta> = { pueblo, camino, estacion, gasolinera, tienda, casa, banco, arbol, wallstreet, despacho, mansion, salon, pizarra, duelo, electro, calle, centro, tribunal, partido, ladera, universidad };
 export const usoMix = mix; // (evita avisos de import sin usar)
 export const usoCl = cl;

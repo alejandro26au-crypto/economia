@@ -22,6 +22,9 @@ const FICHAS: Partial<Record<Quien, Ficha>> = {
   marcos: { pelo: "tupe", cabello: "negro", camiseta: "naranja", pantalon: "vaquero", zapatos: "marrones", piel: "morena", cinturon: "cuero" },
   juez: { pelo: "corto", cabello: "canoso", camiseta: "gris", pantalon: "negro", zapatos: "negros", piel: "rosada", robusto: true, piezas: { abrigo: "negro", gafas: true, arrugas: true } },
   vendedor: con(REPARTO.tendero, { delantal: "azul" }),
+  // vídeo 3: los investigadores (genéricos)
+  profe1: { pelo: "corto", cabello: "castano", camiseta: "azul", pantalon: "gris", zapatos: "marrones", piel: "clara", cuello: "blanco", piezas: { gafas: true } },
+  profe2: { pelo: "rapado", cabello: "negro", camiseta: "verde", pantalon: "beige", zapatos: "negros", piel: "rosada", cinturon: "cuero", piezas: { gafas: true } },
   actor: { pelo: "tupe", cabello: "rubio", camiseta: "turquesa", pantalon: "beige", zapatos: "blancos", piel: "clara", piezas: { gafas: true } },
 };
 // la enfermera lleva pantalón gris (no hay blanco en el kit)

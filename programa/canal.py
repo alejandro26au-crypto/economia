@@ -812,7 +812,18 @@ def cmd_revisar(args):
     """Una foto del centro de cada escena, en una hoja (salida/revision-N.jpg). Tarda 1-2 minutos."""
     n, d = idea(args)
     props, pf, _ = preparar_props(n, args)
-    segundos = tiempos_escenas(n, props)
+    segundos = None
+    if composicion(n) == "largo":  # mismo cálculo que el montaje (escenas de una línea y atajos incluidos)
+        js = SALIDA / "escenas.js"
+        r = subprocess.run([npx(), "esbuild", "programa/escenas.ts", "--bundle", "--platform=node", f"--outfile={js}", "--log-level=error"], cwd=RAIZ, env=entorno())
+        if r.returncode == 0:
+            out = subprocess.run(["node", str(js), str(pf)], cwd=RAIZ, env=entorno(), capture_output=True, text=True)
+            try:
+                segundos = json.loads(out.stdout.strip().splitlines()[-1])
+            except Exception:
+                segundos = None
+    if not segundos:
+        segundos = tiempos_escenas(n, props)
     paquete = SALIDA / "paquete"
     print(f"Revisando la idea {n}: {len(segundos)} escenas…", flush=True)
     r = subprocess.run([npx(), "remotion", "bundle", "src/index.ts", f"--out-dir={paquete}", "--log=error"], cwd=RAIZ, env=entorno())

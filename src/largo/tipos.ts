@@ -9,7 +9,9 @@ export type Lugar =
   | "pueblo" | "camino" | "estacion" | "gasolinera" | "tienda" | "casa" | "banco" | "arbol" | "wallstreet"
   | "despacho" | "mansion" | "salon" | "pizarra" | "duelo"
   // vídeo 2
-  | "electro" | "calle" | "centro" | "tribunal" | "partido";
+  | "electro" | "calle" | "centro" | "tribunal" | "partido"
+  // vídeo 3
+  | "ladera" | "universidad";
 
 export type Quien =
   | "ronald" // Ronald Read mayor: pelo blanco, arrugas, abrigo con imperdibles
@@ -20,6 +22,7 @@ export type Quien =
   | "tu" // el protagonista del canal
   | "abogado" | "vecina" | "enfermera" | "bibliotecaria" | "empresario" | "banquero" | "actor"
   | "lucia" | "marcos" | "juez" | "vendedor" // vídeo 2
+  | "profe1" | "profe2" // vídeo 3: investigadores (genéricos, no caricaturas de los reales)
   | "gente"; // persona de relleno (cambia con `semilla`)
 
 export type Modo = "stand" | "stroll" | "sit" | "fall";

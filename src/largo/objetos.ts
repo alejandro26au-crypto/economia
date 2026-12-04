@@ -519,7 +519,7 @@ const tarjeta: Dibuja = (g, p, o, c) => {
 
 const barra: Dibuja = (g, p, o, c) => {
   // barra de lo que debes: baja de `de` a `a` (sobre `total`) en la palabra `en`
-  const W = n(o.w, 900), total = n(o.total, 1000), u = entre(c, o.en, undefined, n(o.dura, 1)), v = n(o.de, total) + (n(o.a, total) - n(o.de, total)) * u;
+  const W = n(o.w, 900), total = n(o.total, 1000), u = entre(c, o.baja ?? o.en, undefined, n(o.dura, 1)), v = n(o.de, total) + (n(o.a, total) - n(o.de, total)) * u;
   rect(p, o.x - W / 2, o.y - 40, W, 80, "#fbf7ee", 5);
   rect(p, o.x - W / 2 + 8, o.y - 32, Math.max(4, (W - 16) * (v / total)), 64, s(o.color, "#c0504a"), 0);
   texto(g, s(o.texto, "LO QUE DEBES"), o.x - W / 2, o.y - 80, 60, s(o.tinta, "#fbf7ee"), "left");
@@ -529,7 +529,80 @@ const estrado: Dibuja = (g, p) => {
   forma(p, caja(560, 520, 800, 340), "#4e3320", 5, 600); rect(p, 600, 560, 720, 60, "#6b4a32", 3);
   rect(p, 760, 640, 400, 70, "#f1efe9", 3); texto(g, "TRIBUNAL SUPREMO", 960, 676, 44);
 };
+// ---------------------------------------------------------------- vídeo 3: la bola de nieve, las 4 deudas, la lista
+const bola: Dibuja = (g, p, o, c) => {
+  // bola de nieve con DEUDAS pegadas (o PAGOS: monedas y ✓ con `pagos`). Rueda de x a x2 entre `en` y `llega`
+  // (o `dura` s) y su radio pasa de r a r2 a la vez. y = el suelo bajo la bola. `baja`: viene por la loma (y sube).
+  const u = entre(c, o.mueve ?? o.en, o.llega, n(o.dura, 2.5)), x = o.x + (n(o.x2, o.x) - o.x) * u, r = n(o.r, 160) + (n(o.r2, n(o.r, 160)) - n(o.r, 160)) * u;
+  const yb = o.y + (n(o.y2, o.y) - o.y) * u, ang = (x - o.x) / Math.max(40, r) + c.t * n(o.gira, 0), pagos = !!o.pagos;
+  g.save(); g.globalAlpha = 0.18; g.fillStyle = INK; g.beginPath(); g.ellipse(x, yb, r * 1.05, r * 0.16, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  const cy = yb - r;
+  p.ell(x, cy, r, r, pagos ? "#eef6ee" : "#f2f6f9", Math.max(4, r * 0.03));
+  g.save(); g.beginPath(); g.arc(x, cy, r - 3, 0, Math.PI * 2); g.clip();
+  const sh = g.createRadialGradient(x - r * 0.35, cy - r * 0.4, r * 0.1, x, cy, r * 1.1); sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(80,110,140,0.35)"); g.fillStyle = sh; g.fillRect(x - r, cy - r, 2 * r, 2 * r);
+  const N = n(o.n, 14);
+  for (let i = 0; i < N; i++) {
+    const a = ang + i * 2.399, d = r * (0.25 + 0.7 * rnd(91, i)), px = x + Math.cos(a) * d, py = cy + Math.sin(a) * d * 0.95;
+    if (Math.cos(a * 0.5 + i) < -0.3) continue; // las de detrás no se ven
+    g.save(); g.translate(px, py); g.rotate(a + rnd(92, i)); const k = r / 260;
+    if (pagos) { if (i % 3 === 0) { p.ell(0, 0, 30 * k, 30 * k, "#e0b84a", 3); p.ell(0, 0, 20 * k, 20 * k, "#f0d27a", 1.5); } else { rect(p, -40 * k, -26 * k, 80 * k, 52 * k, "#9cc08a", 2.5); texto(g, "✓", 0, 0, 40 * k, "#2f6f3f"); } }
+    else if (i % 4 === 0) { rect(p, -55 * k, -35 * k, 110 * k, 70 * k, ["#c0504a", "#3f6fb5", "#26242a"][i % 3], 3); rect(p, -55 * k, -18 * k, 110 * k, 14 * k, "#26242a", 0); }
+    else { rect(p, -42 * k, -54 * k, 84 * k, 108 * k, "#fbf7ee", 2.5); texto(g, "DEBE", 0, -28 * k, 26 * k, "#b8383a"); for (let q = 0; q < 3; q++) p.stroke([[-28 * k, (-6 + q * 16) * k], [28 * k, (-6 + q * 16) * k]], 2, "#9aa1a8"); }
+    g.restore();
+  }
+  g.restore();
+  p.ell(x, cy, r, r, null as never, Math.max(4, r * 0.03));
+  // nieve que salta mientras rueda
+  if (u > 0 && u < 1) for (let i = 0; i < 10; i++) { const k = (c.t * 2 + i / 10) % 1; p.dot(x - Math.sign(n(o.x2, o.x) - o.x || 1) * (r * 0.6 + k * 120), yb - k * 90 * rnd(93, i) - 6, 7 * (1 - k), "#ffffff"); }
+};
+
+const DEUDAS = [["TIENDA", 300, 30], ["TELÉFONO", 600, 40], ["TARJETA", 1500, 60], ["MOTO", 2500, 90]] as const;
+const deudas: Dibuja = (g, p, o, c) => {
+  // las 4 deudas de Marcos en fila: nombre, lo que debe y su cuota. `tachas`: [{ i, en }] la tacha (✓ PAGADA);
+  // `cuotas`: [{ i, v, en }] cambia la cuota (la bola crece); `foco`: índice resaltado; `sinCifras`: solo nombres
+  const k = n(o.k, 1), tachas = (o.tachas as { i: number; en: En }[]) ?? [], cuotas = (o.cuotas as { i: number; v: number; en: En }[]) ?? [];
+  g.save(); g.translate(o.x, o.y); g.scale(k, k);
+  DEUDAS.forEach(([nom, saldo, cuota], i) => {
+    const x = (i - 1.5) * 400, tc = tachas.find((q) => q.i === i), dt = tc ? desde(c, tc.en) : Infinity, hecha = dt >= 0 && dt !== Infinity;
+    const foco = o.foco === i;
+    g.save(); g.translate(x, foco ? -20 + Math.sin(c.t * 4) * 6 : 0);
+    rect(p, -170, -230, 340, 420, hecha ? "#e4f3e6" : foco ? "#fff3cf" : "#fbf7ee", foco ? 7 : 5);
+    texto(g, nom, 0, -180, 50);
+    if (!o.sinCifras) {
+      gordo(g, String(saldo).replace(/\B(?=(\d{3})+(?!\d))/g, "."), 0, -80, 80, hecha ? "#8fbf98" : "#c0392b", 7);
+      let v: number = cuota; let pop = 0;
+      for (const q of cuotas) if (q.i === i) { const d = desde(c, q.en); if (d >= 0) { v = q.v; pop = d < 0.4 ? Math.sin((d / 0.4) * Math.PI) : 0; } }
+      g.save(); g.translate(0, 70); g.scale(1 + 0.25 * pop, 1 + 0.25 * pop);
+      rect(p, -120, -44, 240, 88, v > cuota ? "#3f9a5a" : "#d6cbb8", 4); texto(g, `${v}/mes`, 0, 2, 50, v > cuota ? "#ffffff" : INK);
+      g.restore();
+    }
+    if (hecha) { const d = clamp(dt / 0.3); p.stroke([[-140, -200], [-140 + 280 * d, 160 * d - 200 + 200 * d]], 18, "#3f9a5a"); if (dt > 0.3) gordo(g, "PAGADA", 0, 150, 52, "#3f9a5a", 6); }
+    g.restore();
+  });
+  g.restore();
+};
+
+const lista: Dibuja = (g, p, o, c) => {
+  // notas del teléfono con la lista de deudas; `tachas`: [{ i, en }] tacha una línea; `aparece`: las líneas salen
+  // una tras otra desde `en`
+  const k = n(o.k, 1), lineas = (o.lineas as string[]) ?? [], tachas = (o.tachas as { i: number; en: En }[]) ?? [];
+  g.save(); g.translate(o.x, o.y + Math.sin(c.t * 1.5) * 5); g.rotate(Math.sin(c.t) * 0.015); g.scale(k, k);
+  forma(p, caja(-200, -380, 400, 760), "#26242a", 7, 500);
+  rect(p, -176, -340, 352, 680, "#fffbe8", 3);
+  rect(p, -176, -340, 352, 90, "#e7c95a", 0); texto(g, s(o.titulo, "Mis deudas"), 0, -295, 46);
+  lineas.forEach((l, i) => {
+    if (o.aparece && desde(c, o.en) < i * 0.35) return;
+    const y = -200 + i * 90; texto(g, l, -150, y, 40, INK, "left");
+    p.stroke([[-150, y + 34], [150, y + 34]], 1.5, "#e0d6b0");
+    const tc = tachas.find((q) => q.i === i);
+    if (tc) { const d = clamp(desde(c, tc.en) / 0.35); if (d > 0) p.stroke([[-160, y], [-160 + 320 * d, y]], 10, "#c0392b"); }
+  });
+  rect(p, -60, 352, 120, 12, "#26242a", 0);
+  g.restore();
+};
+
 export const OBJETOS: Record<string, Dibuja> = {
+  bola, deudas, lista,
   estrado,
   lavadora: lavadoraObj, mes, autobus, escalera, app, datafono, tarjeta, barra,
   carta, monton, cajafuerte, arbol, grafica, telefono, iconos, cesta, cartel, facturas, dinero, tacha, interroga,

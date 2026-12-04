@@ -1,0 +1,45 @@
+{
+ "titulo": "Cómo salir de deudas sin ganar más dinero",
+ "formato": "largo",
+ "identificacion": "Pagas la tarjeta, el teléfono a cuotas y el préstamo todos los meses… y la deuda casi no baja.",
+ "metafora": "La bola de nieve hecha de deudas que rueda hacia ti; con el método, la bola (de pagos) rueda hacia el otro lado.",
+ "mantra": "O la bola te aplasta… o la empujas tú.",
+ "promesa": "Alguien con cuatro deudas y sueldo normal salió de todas diez meses antes, sin ganar más.",
+ "leccion": "Paga de una en una, de la más pequeña a la más grande, y no sueltes la cuota.",
+ "bolsillo": "Marcos: 4.900 en 4 deudas, 220/mes. Gastando la cuota liberada: 40 meses, 1.824 de intereses. Bola de nieve: 30 meses, 1.538. Avalancha: 30 meses, 1.536. Con 30 extra: 25 meses, 1.256; luego 250/mes libres. Pagar el mínimo (4 %) de 1.500 al 2,5 %/mes: 94 meses, 3.234 en total.",
+ "accion": "Esta noche, en las notas del teléfono: lista de deudas (a quién, cuánto, cuota), ordenar de pequeña a grande (la de interés brutal arriba), mínimos en automático el día después de cobrar, todo lo extra a la primera, y al terminar una su cuota pasa a la siguiente.",
+ "dato": "Gal y McShane (2012): de casi 6.000 personas en un programa de deudas, quienes cerraban primero cuentas pequeñas tenían más probabilidades de eliminar toda la deuda; más de 1.500 abandonaron sin cerrar ninguna.",
+ "fuentes": [
+  {
+   "dato": "Casi 6.000 clientes; cerrar cuentas pequeñas primero → más probabilidades de salir de toda la deuda; >1.500 abandonaron antes de negociar una sola deuda",
+   "fuente": "Gal y McShane, Journal of Marketing Research (2012); Kellogg Insight",
+   "url": [
+    "https://insight.kellogg.northwestern.edu/article/to_beat_debt_consider_starting_small"
+   ]
+  },
+  {
+   "dato": "Concentrarse en una deuda cada vez reduce más la deuda que repartir; vale cuando los intereses se parecen",
+   "fuente": "Kettle, Trudel y otros (2016), Journal of Consumer Research / HBR",
+   "url": [
+    "https://www.moneytalksnews.com/science-finally-reveals-the-best-method-for-destroying-debt/"
+   ]
+  },
+  {
+   "dato": "Cuentas de Marcos (bola de nieve, avalancha, mínimo)",
+   "fuente": "Calculado (Textos/3 - deudas.py)",
+   "url": []
+  }
+ ],
+ "reparto": {
+  "marcos": "tupé negro, camiseta naranja (hombre 25-34; espejo del espectador)",
+  "investigadores": "dos profesores genéricos con gafas (no caricaturas de los reales)",
+  "banquero": "traje gris (el cupo que sube)"
+ },
+ "escenarios": [
+  "ladera nevada con la bola de nieve de deudas",
+  "salón de Marcos",
+  "pizarra (cuentas y deudas)",
+  "universidad (investigadores)",
+  "banco"
+ ]
+}
