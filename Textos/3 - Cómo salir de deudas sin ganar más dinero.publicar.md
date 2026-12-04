@@ -25,9 +25,10 @@ YouTube thumbnail, 16:9, 1280x720. Flat 2D cartoon illustration, clean thick bla
 Antes de subirlas: 1) mirarlas en pequeño (como en el teléfono): ¿se lee el texto y se entiende la idea en 1 s?;
 2) comprobar que Nano Banana escribe bien los textos (tildes, «¿», la flecha); 3) que no salga texto de más.
 
-## 2. Título (uno solo, el mismo para A, B y C: «Probar y comparar» prueba las miniaturas)
-- **Cómo salir de deudas sin ganar más dinero** (41) — es la búsqueda n.º 1 del autocompletado.
-- Reserva: Cómo salir de deudas ganando poco (paso a paso) (46)
+## 2. Títulos (uno por miniatura, para «Probar y comparar»; los tres son búsquedas del autocompletado, 4 dic)
+- A (TUS DEUDAS): **Cómo salir de deudas sin ganar más dinero** (41)
+- B (¿CUÁL PRIMERO?): ¿Qué deuda pagar primero? Así sales de todas (44)
+- C (4 DEUDAS → 0): Cómo salir de deudas ganando poco: el método bola de nieve (58)
 
 ## 3. Descripción (corta)
 ```
