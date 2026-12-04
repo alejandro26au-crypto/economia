@@ -108,9 +108,11 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
 - VÍDEO 2 PUBLICADO (3 dic): 4 vistas (dato del usuario; falta «Alcance»). PLAN DE MEJORA en `docs/plan-mejora.md`:
   diagnóstico por impresiones/CTR/retención, Shorts VERTICALES nativos (no el horizontal con franjas), títulos que
   la gente busca, serie fija, 1 largo/semana + 1 Short/día. SIGUIENTE: capturas del vídeo 2 → vídeo 3.
-- ANÁLISIS VÍDEO 2 (5 dic, `docs/analisis-video-2.md`): 5 vistas en ~2 días, duración media 1:50 (21 %; vídeo 1:
-  0:39, 8 %) → abrir con la miniatura FUNCIONA. El problema ahora es de IMPRESIONES (YouTube casi no lo enseña):
-  prioridad a títulos que se buscan y Shorts. Faltan «Alcance», «Probar y comparar» y vistas de los Shorts.
+- ANÁLISIS VÍDEO 2 (5 dic, `docs/analisis-video-2.md`): 5 vistas, 117 impresiones, **CTR 1,7 %**, búsqueda 0,
+  duración media 1:50 (21 %; vídeo 1: 0:39, 8 %) → abrir con la miniatura FUNCIONA; lo que falla es el CLIC: YouTube
+  lo probó con ~110 personas, casi nadie entró y dejó de enseñarlo. REGLAS NUEVAS: CTR objetivo ≥ 4 % (miniatura con
+  UNA idea que se entiende en 1 s y habla del problema del espectador) y TÍTULO = lo que se escribe en el buscador +
+  curiosidad (comprobar con el autocompletado de YouTube antes del guion). Faltan «Probar y comparar» y Shorts.
   Shorts verticales nativos: `./canal vertical N` (prueba con la Parte 4 del vídeo 2, pendiente del visto bueno).
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
