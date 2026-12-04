@@ -112,7 +112,8 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   duración media 1:50 (21 %; vídeo 1: 0:39, 8 %) → abrir con la miniatura FUNCIONA; lo que falla es el CLIC: YouTube
   lo probó con ~110 personas, casi nadie entró y dejó de enseñarlo. REGLAS NUEVAS: CTR objetivo ≥ 4 % (miniatura con
   UNA idea que se entiende en 1 s y habla del problema del espectador) y TÍTULO = lo que se escribe en el buscador +
-  curiosidad (comprobar con el autocompletado de YouTube antes del guion). Faltan «Probar y comparar» y Shorts.
+  curiosidad (comprobar con el autocompletado de YouTube antes del guion). Los Shorts del vídeo 2 NO se publicaron →
+  publicar SIEMPRE los Shorts junto al largo. «Probar y comparar»: sin datos todavía.
   Shorts verticales nativos: `./canal vertical N` (prueba con la Parte 4 del vídeo 2, pendiente del visto bueno).
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.

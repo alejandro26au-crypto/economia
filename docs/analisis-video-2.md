@@ -14,7 +14,7 @@ Publicado el jueves 3 dic 2026. Datos de YouTube Studio (2 capturas del móvil d
 | CTR (porcentaje de clics) | PENDIENTE | **1,7 %** (2 de 117) |
 | Fuentes | — | directa 40 % (2), canales 40 % (2), sugeridos 20 % (1); **búsqueda 0, página principal 0** |
 | Miniatura ganadora A/B/C | PENDIENTE | PENDIENTE (captura de «Probar y comparar») |
-| Shorts «Parte 1-6» | 1.200-1.400 cada uno | PENDIENTE |
+| Shorts «Parte 1-6» | 1.200-1.400 cada uno | **no se publicaron** |
 
 Con 5 vistas, cada persona es un 20 % de la media. Son pistas, no leyes.
 
@@ -35,7 +35,9 @@ Con 5 vistas, cada persona es un 20 % de la media. Son pistas, no leyes.
    objeto, 1-3 palabras); el problema del espectador, no el nuestro («50 días» no dice nada a quien no sabe de qué va).
 3. **Título = lo que la gente busca + curiosidad** (p. ej. «Fecha de corte de la tarjeta de crédito: el truco…»).
    Comprobar las búsquedas antes de escribir el guion (autocompletado de YouTube, gratis).
-4. Pedir SIEMPRE la captura de «Alcance»: con ella se sabe si falla impresiones, CTR o retención.
+4. **Sin Shorts, el largo no tiene de dónde sacar gente** (vídeo 2: 0 Shorts publicados, 5 vistas). Publicar
+   siempre los Shorts junto al largo, con «Vídeo relacionado» = el largo.
+5. Pedir SIEMPRE la captura de «Alcance»: con ella se sabe si falla impresiones, CTR o retención.
 
 ## Pendiente
-- Capturas de «Probar y comparar» y vistas de los 6 Shorts.
+- «Probar y comparar»: el usuario no encuentra el recuadro (normal con 117 impresiones; no hay datos aún).
