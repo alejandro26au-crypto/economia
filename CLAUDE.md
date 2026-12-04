@@ -124,6 +124,11 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   (8800).mp4` (8 min 28 s) + `.srt` + `3 - ligero.mp4`; paquete `.publicar.md` y 6 Shorts VERTICALES
   (`./canal vertical 3`, `Vídeos listos/3 - verticales/`). SIGUIENTE: miniaturas A/B/C en Nano Banana → publicar el
   largo y la Parte 1 el mismo día → datos.
+- EDICIÓN PROFESIONAL (4 dic, después del vídeo 3; `docs/edicion.md`, LEER ANTES DE HACER LAS ESCENAS): el usuario
+  no quiere escenarios repetidos entre vídeos, gestos repetidos ni el iris con el mismo sonido. Hecho en el motor:
+  15 GESTOS de brazos (`gesto`, hoja `gestos-demo`), TRANSICIONES variadas (corte, barrido, empuje, zoom, fundido;
+  `trans` por escena), cámara automática variada, y controles en `canal revisar`/`montar` (escenarios repetidos y
+  gestos repetidos). El vídeo 3 ya montado se queda como está.
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
@@ -226,11 +231,15 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
 - **REVISIÓN RÁPIDA DE LA HOJA (lista corta, sin extenderse):** ¿el personaje está bien apoyado (pies en el suelo, sentado
   en su silla, nunca «de pie sobre la mesa» ni flotando)? ¿se le ve entero o bien encuadrado? ¿caras correctas? ¿textos
   sin cortar ni tapando caras? ¿objetos reconocibles? Corregir y solo entonces montar.
+- **CREADOR Y EDITOR PROFESIONAL (usuario, 4 dic 2026): `docs/edicion.md`.** 1) Escenarios NUEVOS en cada vídeo
+  (si se habla de un banco, es OTRO banco: `banco4`…; también el fondo de cifras). 2) Gestos acordes a la frase y
+  sin repetir en escenas seguidas. 3) Transiciones variadas con criterio (nada de iris en cada cambio). 4) Cámara
+  fluida y variada (tamaños de plano y movimientos distintos).
 - **MOVIMIENTO Y VARIEDAD (usuario, 25 nov 2026):** nada plano en un mismo sitio. Cambio de escena o de toma según
   cada frase o idea del guion (plano general, medio, detalle del objeto, reacción), varios escenarios por vídeo
   (los que pida la historia), personajes que se mueven (andan, se sientan, señalan, cogen cosas) y cámara viva.
 - **SONIDOS CON MESURA Y CÁMARA PROFESIONAL (usuario, 30 nov 2026):** nada de efectos en cada cambio de toma ni en
-  cada rótulo. Solo: «whoosh» suave al cambiar de ESCENARIO, «ding» cuando una cifra termina de crecer, el golpe de
+  cada rótulo. Solo: «whoosh» suave en las transiciones de barrido/zoom/empuje (cortes y fundidos en silencio; desde el 4 dic), «ding» cuando una cifra termina de crecer, el golpe de
   los golpes de zoom (pocos) y los `sonidos` puestos a mano cuando la historia lo pida. Los cambios de toma dentro
   del mismo escenario se hacen con la cámara: viaja suave (0,7 s) desde donde acabó la toma anterior
   (`src/largo/Largo.tsx`). Diseñar las tomas seguidas para que ese viaje tenga sentido (de plano general a detalle…).

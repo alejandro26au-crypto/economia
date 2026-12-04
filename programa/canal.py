@@ -303,6 +303,31 @@ def cmd_voz(args):
     print(f"  Siguiente:  canal montar {n}")
 
 
+def escenarios_repetidos(n):
+    """REGLA DEL USUARIO (4 dic 2026): ningún vídeo repite un escenario de un vídeo anterior (ni el banco, ni el salón,
+    ni el árbol, ni la parada, ni el fondo de las cifras). Devuelve {escenario: [vídeos donde ya salió]}."""
+    import re
+    def usados(m):
+        f = RAIZ / "src" / "ideas" / f"{m}.ts"
+        return set(re.findall(r'lugar:\s*"([a-z0-9_]+)"', f.read_text(encoding="utf-8"))) if f.exists() else set()
+    mios, rep = usados(n), {}
+    for m in range(1, n):
+        for l in mios & usados(m):
+            rep.setdefault(l, []).append(m)
+    return rep
+
+
+def avisar_escenarios(n, parar=False):
+    rep = escenarios_repetidos(n)
+    if not rep:
+        return
+    print("⚠️  ESCENARIOS REPETIDOS de vídeos anteriores (regla: cada vídeo, escenarios nuevos):")
+    for l, ms in sorted(rep.items()):
+        print(f"   · «{l}» ya salió en el vídeo {', '.join(map(str, ms))} → crea uno nuevo (p. ej. «{l}{n}») en src/largo/lugares.ts")
+    if parar:
+        sys.exit("No se monta con escenarios repetidos. Si de verdad hace falta, añade --forzar.")
+
+
 def cmd_prueba(args):
     """Tiempos inventados (~2,8 palabras por segundo, como una voz de ElevenLabs, con pausas) para ver el vídeo sin voz."""
     n, d = idea(args)
@@ -690,6 +715,8 @@ def montar_largo(n, d, args, props, pf):
 
 def cmd_montar(args):
     n, d = idea(args)
+    if n >= 4:
+        avisar_escenarios(n, parar="--forzar" not in args)
     props, pf, musica = preparar_props(n, args)
     if composicion(n) == "largo":
         return montar_largo(n, d, args, props, pf)
@@ -811,13 +838,17 @@ def tiempos_escenas(n, props):
 def cmd_revisar(args):
     """Una foto del centro de cada escena, en una hoja (salida/revision-N.jpg). Tarda 1-2 minutos."""
     n, d = idea(args)
+    if n >= 4:
+        avisar_escenarios(n)
     props, pf, _ = preparar_props(n, args)
     segundos = None
     if composicion(n) == "largo":  # mismo cálculo que el montaje (escenas de una línea y atajos incluidos)
         js = SALIDA / "escenas.js"
         r = subprocess.run([npx(), "esbuild", "programa/escenas.ts", "--bundle", "--platform=node", f"--outfile={js}", "--log-level=error"], cwd=RAIZ, env=entorno())
         if r.returncode == 0:
-            out = subprocess.run(["node", str(js), str(pf)], cwd=RAIZ, env=entorno(), capture_output=True, text=True)
+            out = subprocess.run(["node", str(js), str(pf), "gestos"], cwd=RAIZ, env=entorno(), capture_output=True, text=True)
+            if out.stderr.strip():
+                print(out.stderr.strip())
             try:
                 segundos = json.loads(out.stdout.strip().splitlines()[-1])
             except Exception:

@@ -604,6 +604,8 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
+  /** GESTO de brazos (motor largo): postura a la que van los dos brazos; `poseK` 0→1 mezcla desde los brazos caídos */
+  pose?: Gesto; poseK?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -702,9 +704,14 @@ const coinHead = (p: Pen, H: Blob, cx: number, hc: number, gold: string, seed: n
   p.stroke(shine, 3.2 * u, lite); // brillo
 };
 
+/** Gestos de brazos. Cada uno se elige por lo que dice la voz (ver `docs/edicion.md`). */
+export const GESTOS = ["jarras", "cruzados", "pensar", "cabeza", "encoge", "celebra", "explica", "para", "pulgar", "cara",
+  "apunta", "cuenta", "abre", "puno", "rasca"] as const;
+export type Gesto = (typeof GESTOS)[number];
+
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, pose, poseK = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -799,6 +806,49 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const Hd = lerp2([tcx + 1.15 * T.a + 14 * u, S[1] - 0.55 * HH], [tcx + 1.45 * T.a + 22 * u, S[1] + 0.35 * HH], k);
       arms.push({ pts: [S, E, Hd], front: true });
     } else arms.push({ pts: hang(1, sw), front: false });
+  }
+  // ---- GESTO: los dos brazos van a una postura (mezcla suave desde los brazos caídos) ----
+  const sobre: Arm[] = []; // brazos que van DELANTE de la cabeza (manos en la cara o en la cabeza)
+  if (pose && mode !== "fall" && !rifle) {
+    const k = clamp(poseK, 0, 1), Sy = sh(1)[1], hb = H.b;
+    const P = (side: number, e: P2, h: P2): [P2, P2, P2] => [sh(side), e, h];
+    const lado = (s: number) => tcx + s * T.a;
+    type Obj = { r?: [P2, P2, P2]; l?: [P2, P2, P2]; rF?: boolean; lF?: boolean; rO?: boolean; lO?: boolean };
+    const dir = facing === -1 ? -1 : 1;
+    const ob: Obj = (() => {
+      switch (pose) {
+        case "jarras": return { r: P(1, [lado(1.35) + 10 * u, Sy + 0.36 * HH], [lado(0.92), torsoBot - 0.28 * HH]), l: P(-1, [lado(-1.35) - 10 * u, Sy + 0.36 * HH], [lado(-0.92), torsoBot - 0.28 * HH]), rF: true, lF: true };
+        case "cruzados": return { r: P(1, [lado(1.05), Sy + 0.42 * HH], [lado(-0.42), Sy + 0.3 * HH]), l: P(-1, [lado(-1.05), Sy + 0.46 * HH], [lado(0.42), Sy + 0.36 * HH]), rF: true, lF: true };
+        case "pensar": return { r: P(1, [lado(1.15) + 4 * u, Sy + 0.42 * HH], [300 + 0.22 * H.a, chin + 3 * u]), l: P(-1, [lado(-1.05), Sy + 0.42 * HH], [lado(0.35), Sy + 0.44 * HH]), rO: true, lF: true };
+        case "rasca": return { r: P(1, [lado(1.3) + 16 * u, Sy - 0.2 * HH], [300 + 0.55 * H.a, hc - 0.7 * hb]), rO: true };
+        case "cabeza": return { r: P(1, [lado(1.3) + 16 * u, Sy - 0.18 * HH], [300 + 0.72 * H.a, hc - 0.5 * hb]), l: P(-1, [lado(-1.3) - 16 * u, Sy - 0.18 * HH], [300 - 0.72 * H.a, hc - 0.5 * hb]), rO: true, lO: true };
+        case "cara": return { r: P(1, [lado(1.1) + 6 * u, Sy + 0.3 * HH], [300 + 0.12 * H.a, hc + 0.08 * hb]), rO: true };
+        case "encoge": return { r: P(1, [lado(1.32) + 12 * u, Sy + 0.3 * HH], [lado(1.62) + 26 * u, Sy + 0.06 * HH]), l: P(-1, [lado(-1.32) - 12 * u, Sy + 0.3 * HH], [lado(-1.62) - 26 * u, Sy + 0.06 * HH]) };
+        case "celebra": return { r: P(1, [lado(1.22) + 16 * u, Sy - 0.3 * HH], [lado(1.5) + 30 * u, Sy - 0.78 * HH]), l: P(-1, [lado(-1.22) - 16 * u, Sy - 0.3 * HH], [lado(-1.5) - 30 * u, Sy - 0.78 * HH]) };
+        case "puno": return { r: P(1, [lado(1.25) + 18 * u, Sy - 0.05 * HH], [lado(1.15) + 14 * u, Sy - 0.62 * HH]) };
+        case "explica": return { r: P(1, [lado(1.15) + 8 * u, Sy + 0.42 * HH], [lado(1.42) + 22 * u, Sy + 0.26 * HH]), rF: true };
+        case "abre": return { r: P(1, [lado(1.3) + 14 * u, Sy + 0.42 * HH], [lado(1.85) + 34 * u, Sy + 0.62 * HH]), l: P(-1, [lado(-1.3) - 14 * u, Sy + 0.42 * HH], [lado(-1.85) - 34 * u, Sy + 0.62 * HH]) };
+        case "para": return { r: P(1, [lado(1.12) + 6 * u, Sy + 0.28 * HH], [lado(0.72), Sy - 0.04 * HH]), rF: true };
+        case "pulgar": return { r: P(1, [lado(1.2) + 10 * u, Sy + 0.36 * HH], [lado(1.3) + 16 * u, Sy + 0.04 * HH]), rF: true };
+        case "apunta": { const s = dir; return s > 0 ? { r: P(1, [lado(1.2) + 22 * u, Sy + 0.04 * HH], [lado(1.25) + 56 * u, Sy - 0.02 * HH]) } : { l: P(-1, [lado(-1.2) - 22 * u, Sy + 0.04 * HH], [lado(-1.25) - 56 * u, Sy - 0.02 * HH]) }; }
+        case "cuenta": return { r: P(1, [lado(1.08) + 4 * u, Sy + 0.42 * HH], [lado(0.22), Sy + 0.28 * HH]), l: P(-1, [lado(-1.08) - 4 * u, Sy + 0.44 * HH], [lado(-0.28), Sy + 0.32 * HH]), rF: true, lF: true };
+      }
+    })();
+    const mezcla = (a: [P2, P2, P2], b: [P2, P2, P2]): [P2, P2, P2] => [a[0], lerp2(a[1], b[1], k), lerp2(a[2], b[2], k)];
+    const nuevo = (side: number, t: [P2, P2, P2] | undefined, F?: boolean, O?: boolean, viejo?: Arm): Arm | null => {
+      if (!t) return viejo ?? null;
+      const base = mode === "sit" && viejo ? viejo.pts : hang(side, 0);
+      const arm: Arm = { pts: mezcla(base, t), front: !!F && k > 0.3 };
+      if (O && k > 0.5) { sobre.push(arm); return null; }
+      return arm;
+    };
+    // si una mano sujeta algo, ese brazo no cambia
+    const conCosa = !!prop;
+    const izq = nuevo(-1, ob.l, ob.lF, ob.lO, arms[0]);
+    const der = conCosa ? arms[1] : nuevo(1, ob.r, ob.rF, ob.rO, arms[1]);
+    arms.length = 0;
+    if (izq) arms.push(izq);
+    if (der) arms.push(der);
   }
   const drawArm = (a: Arm) => {
     if (!o.prota) { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); return; }
@@ -906,6 +956,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   OJOS_GRANDES = false;
   GAFAS = null;
+  if (sobre.length) { p.rot = A ? [rad(A), 300, hipY] : null; for (const a of sobre) drawArm(a); }
   p.rot = null;
 };
 

@@ -1,3 +1,4 @@
+import { GestosDemo } from "./pruebas/GestosDemo";
 import React from "react";
 import { Composition } from "remotion";
 import { Ficha, FichaCerca } from "./bent/Ficha";
@@ -45,6 +46,7 @@ export const Root: React.FC = () => (
   <Composition id="estilo-isometrico" component={EstiloIsometrico} width={1920} height={1080} fps={FPS} durationInFrames={90} />
   <Composition id="toon-demo" component={ToonDemo} width={1920} height={1080} fps={FPS} durationInFrames={120} />
   <Composition id="reparto-especie" component={RepartoEspecie} width={1920} height={1080} fps={FPS} durationInFrames={60} />
+  <Composition id="gestos-demo" component={GestosDemo} width={1920} height={1080} fps={FPS} durationInFrames={1} />
   <Composition id="muestra-escenarios" component={MuestraEscenarios} width={1920} height={1080} fps={FPS} durationInFrames={30} />
   <Composition id="prueba-100-euros" component={Prueba100Euros} width={1920} height={1080} fps={30} durationInFrames={600} />
   <Composition id="prueba-cobra" component={PruebaCobra} width={1920} height={1080} fps={30} durationInFrames={600} />

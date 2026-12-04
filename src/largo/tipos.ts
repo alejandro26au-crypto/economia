@@ -2,7 +2,7 @@
 // Una IDEA LARGA es una lista de ESCENAS; cada escena es UN PLANO (cambia en cada idea del guion) que empieza en una
 // palabra del guion. Todo se ata a palabras, así el dibujo va al ritmo de la voz. La cámara nunca para: va de `cam`
 // a `a` durante la escena (si no hay `a`, se acerca sola un poco) y da golpes de zoom en las palabras fuertes.
-import { Expr } from "../personaje/toon";
+import { Expr, Gesto } from "../personaje/toon";
 import { En, Sonido } from "../motor/tipos";
 
 export type Lugar =
@@ -42,6 +42,8 @@ export type AccionL = {
   cosa?: Cosa | "nada";
   hacha?: boolean; // corta leña
   mira?: -1 | 0 | 1;
+  /** GESTO de brazos desde esta palabra (ver docs/edicion.md); "nada" = brazos caídos */
+  gesto?: Gesto | "nada";
 };
 
 export type ActorL = {
@@ -57,6 +59,7 @@ export type ActorL = {
   mira?: -1 | 0 | 1;
   entra?: En; // aparece en esa palabra (con un pequeño salto)
   sombra?: boolean; // silueta negra (misterio)
+  gesto?: Gesto; // gesto con el que empieza la escena
   acciones?: AccionL[];
 };
 
@@ -90,6 +93,10 @@ export type EscenaL = {
   golpes?: { en: En; z?: number }[];
   sonidos?: { en: En; s: Sonido; vol?: number }[];
   noche?: boolean;
+  /** cómo ENTRA esta escena si cambia de escenario (si no se pone, el motor elige variando): ver docs/edicion.md */
+  trans?: Trans;
 };
+
+export type Trans = "corte" | "barrido" | "fundido" | "zoom" | "empuje" | "iris";
 
 export type IdeaLarga = { n: number; titulo: string; largo: true; escenas: EscenaL[] };
