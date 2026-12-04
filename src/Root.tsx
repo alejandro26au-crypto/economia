@@ -65,6 +65,16 @@ export const Root: React.FC = () => (
     calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props.duracion + 0.7) * FPS) })}
   />
   <Composition
+    id="vertical"
+    component={Largo}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={FPS * 10}
+    defaultProps={{ ...EJEMPLO, n: 1, vertical: { desde: 0, hasta: 10, gancho: "GANCHO|SEGUNDA LÍNEA", parte: 1, subtitulos: true } }}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(((props.vertical?.hasta ?? props.duracion) - (props.vertical?.desde ?? 0)) * FPS) })}
+  />
+  <Composition
     id="short"
     component={Short}
     width={ANCHO}

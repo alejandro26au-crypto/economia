@@ -74,8 +74,24 @@ const estado = (a: ActorL, t: number, T: (en: En | undefined, d?: number) => num
   return { x: x + tiembla, y: y - salto, expr, modo: andando ? "stroll" : modo, cosa, hacha, mira, wave };
 };
 
+/** Frases de subtítulo para los Shorts verticales: 2-4 palabras, cortando en la puntuación. */
+const frasesSub = (pal: PropsShort["palabras"]) => {
+  const out: { i0: number; i1: number }[] = [];
+  let i0 = 0;
+  pal.forEach((w, i) => {
+    const corta = /[.,!?…:;»"]$/.test(w.p) || i - i0 >= 3 || (i < pal.length - 1 && pal[i + 1].ini - w.fin > 0.35);
+    if (corta || i === pal.length - 1) { out.push({ i0, i1: i }); i0 = i + 1; }
+  });
+  return out;
+};
+
 export const Largo: React.FC<PropsShort> = (props) => {
-  const f = useCurrentFrame();
+  // SHORT VERTICAL (1080×1920): el mismo vídeo, reencuadrado a lo alto, con la voz desde `vertical.desde`
+  const V = props.vertical ?? null;
+  const off = V ? Math.round(V.desde * FPS) : 0, largoV = V ? Math.round((V.hasta - V.desde) * FPS) : 0;
+  const W0 = V ? 1080 : 1920, H0 = V ? 1920 : 1080, SV = V ? 1920 / 1080 : 1;
+  const f = useCurrentFrame() + off;
+  const frases = useMemo(() => (V?.subtitulos ? frasesSub(props.palabras) : []), [V, props.palabras]);
   const ref = useRef<HTMLCanvasElement>(null);
   const idea = IDEAS_LARGAS.find((x) => x.n === props.n) ?? IDEAS_LARGAS[0];
   const plan = useMemo(() => planificar(idea, props), [idea, props]);
@@ -94,22 +110,43 @@ export const Largo: React.FC<PropsShort> = (props) => {
     const g = ref.current.getContext("2d") as G;
     const p = new Pen(g);
     const e = P.e, t = (f - P.ini) / FPS, dur = (P.fin - P.ini) / FPS, gt = f / FPS;
-    const T = (en: En | undefined, d = 0) => {
+    const Tde = (pl: Plan) => (en: En | undefined, d = 0) => {
       if (en === undefined) return d;
-      try { const i = indicePalabra(props.palabras, en, P.base); return props.palabras[i].ini - P.ini / FPS; } catch { return d; }
+      try { const i = indicePalabra(props.palabras, en, pl.base); return props.palabras[i].ini - pl.ini / FPS; } catch { return d; }
     };
+    const T = Tde(P);
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.clearRect(0, 0, 1920, 1080);
+    g.clearRect(0, 0, W0, H0);
     g.lineJoin = "round"; g.lineCap = "round";
     // ---------------- cámara
-    const a: Cam = e.a ?? [e.cam[0], e.cam[1], e.cam[2] * 1.08];
-    const u = Easing.inOut(Easing.cubic)(clamp(t / Math.max(0.5, dur)));
-    let cx = e.cam[0] + (a[0] - e.cam[0]) * u, cy = e.cam[1] + (a[1] - e.cam[1]) * u, z = e.cam[2] + (a[2] - e.cam[2]) * u;
+    /** encuadre vertical: centra a los personajes que se ven en el plano horizontal (y, si caben, los objetos);
+     *  si no caben, abre el plano (s < 1) y el suelo y el techo se alargan con el color del borde */
+    const focoV = (pl: Plan, tt: number, c: Cam): Cam => {
+      const TT = Tde(pl), mitad = 960 / c[2] + 80, vw = 540 / (SV * c[2]);
+      const ax = (pl.e.actores ?? []).map((ac) => estado(ac, tt, TT).x).filter((x) => Math.abs(x - c[0]) < mitad);
+      const ox = (pl.e.objetos ?? []).map((o) => o.x).filter((x) => Math.abs(x - c[0]) < mitad);
+      const caja = (xs: number[]) => [Math.min(...xs), Math.max(...xs)];
+      const cabe = (xs: number[]) => xs.length > 0 && caja(xs)[1] - caja(xs)[0] + 340 <= 2 * vw;
+      const centro = (xs: number[]) => (caja(xs)[0] + caja(xs)[1]) / 2;
+      const todo = [...ax, ...ox];
+      if (!todo.length) return c;
+      if (cabe(todo)) return [centro(todo), c[1], c[2]];
+      if (cabe(ax)) return [centro(ax), c[1], c[2]];
+      const xs = ax.length ? ax : todo, hace = (caja(xs)[1] - caja(xs)[0] + 340) / 2;
+      return [centro(xs), c[1], c[2] * Math.max(0.6, vw / hace)];
+    };
+    const camDe = (pl: Plan, tt: number, durPl: number): Cam => {
+      const ee = pl.e, aa: Cam = ee.a ?? [ee.cam[0], ee.cam[1], ee.cam[2] * 1.08];
+      const uu = Easing.inOut(Easing.cubic)(clamp(tt / Math.max(0.5, durPl)));
+      const c: Cam = [ee.cam[0] + (aa[0] - ee.cam[0]) * uu, ee.cam[1] + (aa[1] - ee.cam[1]) * uu, ee.cam[2] + (aa[2] - ee.cam[2]) * uu];
+      return V ? focoV(pl, tt, c) : c;
+    };
+    let [cx, cy, z] = camDe(P, t, dur);
     // cambio de toma en el MISMO escenario: la cámara viaja suave desde donde acabó la toma anterior (sin corte seco
     // ni sonido); al cambiar de escenario, iris de tinta y un ligero asentamiento
     const prev = plan[k - 1], DESLIZA = 0.7;
     if (prev && prev.e.lugar === e.lugar && t < DESLIZA) {
-      const pa: Cam = prev.e.a ?? [prev.e.cam[0], prev.e.cam[1], prev.e.cam[2] * 1.08];
+      const dp = (prev.fin - prev.ini) / FPS, pa = camDe(prev, dp, dp);
       const v = Easing.inOut(Easing.cubic)(clamp(t / DESLIZA));
       cx = pa[0] + (cx - pa[0]) * v; cy = pa[1] + (cy - pa[1]) * v; z = pa[2] + (z - pa[2]) * v;
     } else z *= 1 + 0.03 * Math.exp(-t * 7); // asentamiento al cambiar de escenario
@@ -119,10 +156,10 @@ export const Largo: React.FC<PropsShort> = (props) => {
       const d = t - T(gp.en, -99);
       if (d >= 0 && d < 1.2) { const b = d < 0.12 ? d / 0.12 : Math.exp(-(d - 0.12) * 3.5); z *= 1 + ((gp.z ?? 1.15) - 1) * b; if (d < 0.4) { sx = Math.sin(d * 80) * 10 * (1 - d / 0.4); sy = Math.cos(d * 70) * 7 * (1 - d / 0.4); } }
     }
-    const W = ANCHO_LUGAR[e.lugar], vw = 960 / z, vh = 540 / z;
+    const S = z * SV, W = ANCHO_LUGAR[e.lugar], vw = W0 / 2 / S, vh = H0 / 2 / S;
     cx = W > 2 * vw ? clamp(cx, vw, W - vw) : W / 2; cy = 1080 > 2 * vh ? clamp(cy, vh, 1080 - vh) : 540;
     g.save();
-    g.translate(960 + sx, 540 + sy); g.scale(z, z); g.translate(-cx, -cy);
+    g.translate(W0 / 2 + sx, H0 / 2 + sy); g.scale(S, S); g.translate(-cx, -cy);
     LUGARES[e.lugar](g, p, gt);
     const objs = e.objetos ?? [];
     const pintaObj = (delante: boolean) => {
@@ -160,6 +197,12 @@ export const Largo: React.FC<PropsShort> = (props) => {
     }
     pintaObj(true);
     g.restore();
+    if (V) {
+      // plano abierto en vertical: el techo y el suelo siguen con el color de su borde
+      const arriba = Math.floor(H0 / 2 + sy - cy * S), abajo = Math.ceil(H0 / 2 + sy + (1080 - cy) * S);
+      if (arriba > 0) g.drawImage(ref.current, 0, arriba + 2, W0, 1, 0, 0, W0, arriba + 3);
+      if (abajo < H0) g.drawImage(ref.current, 0, abajo - 3, W0, 1, 0, abajo - 3, W0, H0 - abajo + 3);
+    }
     // ---------------- rótulos (fijos en pantalla)
     for (const r of e.rotulos ?? []) {
       const ta = T(r.en, 0);
@@ -169,7 +212,11 @@ export const Largo: React.FC<PropsShort> = (props) => {
       const d = t - ta, pop = Math.min(1, d / 0.14) * (1 + 0.15 * Math.sin(Math.min(1, d / 0.4) * Math.PI)), fuera = t > th ? 1 - (t - th) / 0.25 : 1;
       let txt = r.texto ?? "";
       if (r.cuenta) { const c = r.cuenta, v = c.de + (c.a - c.de) * Easing.out(Easing.cubic)(clamp(d / (c.dura ?? 1.6))); txt = (c.pre ?? "") + fmt(v, c.dec ?? 0) + (c.suf ?? ""); }
-      g.save(); g.globalAlpha = fuera; g.translate(r.x ?? 960, r.y ?? 150); g.rotate(r.giro ?? 0); g.scale(pop, pop);
+      // en vertical: la misma posición relativa, en la franja central, y nunca más ancho que la pantalla
+      const rx = V ? 540 + ((r.x ?? 960) - 960) * 0.5 : r.x ?? 960, ry = V ? 470 + (r.y ?? 150) * 0.85 : r.y ?? 150;
+      let encaja = 1;
+      if (V) { g.font = `${r.tam ?? 96}px "${FUENTE}"`; encaja = Math.min(1.15, 1000 / Math.max(1, g.measureText(txt).width + 40)); }
+      g.save(); g.globalAlpha = fuera; g.translate(rx, ry); g.rotate(r.giro ?? 0); g.scale(pop * encaja, pop * encaja);
       gordo(g, txt, 0, 0, r.tam ?? 96, r.color ?? "#ffd23f");
       g.restore();
     }
@@ -177,14 +224,36 @@ export const Largo: React.FC<PropsShort> = (props) => {
     const antes = plan[k - 1];
     if (antes && antes.e.lugar !== e.lugar && t < 0.45) {
       const rr = Easing.out(Easing.cubic)(t / 0.45) * 1250;
-      g.save(); g.fillStyle = INK; g.beginPath(); g.rect(0, 0, 1920, 1080); g.arc(960, 540, Math.max(1, rr), 0, Math.PI * 2, true); g.fill("evenodd"); g.restore();
+      g.save(); g.fillStyle = INK; g.beginPath(); g.rect(0, 0, W0, H0); g.arc(W0 / 2, H0 / 2, Math.max(1, rr), 0, Math.PI * 2, true); g.fill("evenodd"); g.restore();
     }
     // viñeta suave
-    const vg = g.createRadialGradient(960, 540, 500, 960, 540, 1150); vg.addColorStop(0, "rgba(36,23,38,0)"); vg.addColorStop(1, "rgba(36,23,38,0.28)");
-    g.fillStyle = vg; g.fillRect(0, 0, 1920, 1080);
-    if (e.noche) { g.fillStyle = "rgba(20,25,60,0.18)"; g.fillRect(0, 0, 1920, 1080); }
+    const vg = g.createRadialGradient(W0 / 2, H0 / 2, 500, W0 / 2, H0 / 2, 1150); vg.addColorStop(0, "rgba(36,23,38,0)"); vg.addColorStop(1, "rgba(36,23,38,0.28)");
+    g.fillStyle = vg; g.fillRect(0, 0, W0, H0);
+    if (e.noche) { g.fillStyle = "rgba(20,25,60,0.18)"; g.fillRect(0, 0, W0, H0); }
+    if (V) {
+      // ---------------- capa del Short: gancho arriba, subtítulos grandes en el centro-abajo (fuera de los botones)
+      const ancho = (txt: string, tam: number) => { g.font = `${tam}px "${FUENTE}"`; return g.measureText(txt).width; };
+      const linea = (txt: string, y: number, tam: number, col: string) => { const k2 = Math.min(1, 1000 / (ancho(txt, tam) + 30)); gordo(g, txt, 540, y, tam * k2, col); };
+      if (V.parte) linea(`PARTE ${V.parte}`, 175, 44, "#ffffff");
+      if (V.gancho) { const [l1, l2] = V.gancho.split("|"); linea(l1, 265, 80, "#ffd23f"); if (l2) linea(l2, 360, 58, "#ffffff"); }
+      const s = f / FPS, fr = frases.find((x) => s >= props.palabras[x.i0].ini - 0.05 && s <= props.palabras[x.i1].fin + 0.25);
+      if (fr) {
+        const ws = props.palabras.slice(fr.i0, fr.i1 + 1).map((w) => w.p.toUpperCase());
+        const tam = 76, esp = ancho(" ", tam), anchos = ws.map((w) => ancho(w, tam)), tot = anchos.reduce((x, y) => x + y, 0) + esp * (ws.length - 1);
+        const k2 = Math.min(1, 1000 / tot);
+        let x = 540 - (tot * k2) / 2;
+        ws.forEach((w, j) => {
+          const dicha = s >= props.palabras[fr.i0 + j].ini;
+          gordo(g, w, x + (anchos[j] * k2) / 2, 1330, tam * k2, dicha ? "#ffd23f" : "#ffffff", 12 * k2);
+          x += (anchos[j] + esp) * k2;
+        });
+      }
+      const fin = (largoV - (f - off)) / FPS, empieza = (f - off) / FPS; // fundidos de entrada y salida
+      const negro = Math.max(0, 1 - empieza / 0.25, 1 - fin / 0.3);
+      if (negro > 0) { g.fillStyle = `rgba(0,0,0,${Math.min(1, negro)})`; g.fillRect(0, 0, W0, H0); }
+    }
     // subtítulos SOLO en las pruebas sin voz (para ver el ritmo); el vídeo final va sin subtítulos
-    if (!props.voz) {
+    if (!props.voz && !V) {
       const s = f / FPS, i0 = props.palabras.findIndex((w) => w.fin >= s);
       if (i0 >= 0) {
         const linea = props.palabras.slice(Math.max(0, i0 - 4), i0 + 5).map((w) => w.p).join(" ");
@@ -193,7 +262,7 @@ export const Largo: React.FC<PropsShort> = (props) => {
       }
       g.font = `28px "${MANO}"`; g.textAlign = "left"; g.fillStyle = "#ffffff"; g.fillText(`escena ${P.i + 1} · ${e.lugar}`, 24, 40);
     }
-  }, [f, listo, P, plan, k, props]);
+  }, [f, listo, P, plan, k, props, V, W0, H0, SV, frases, off, largoV]);
 
   // ---------------- sonidos
   const sonidos = useMemo(() => {
@@ -207,19 +276,20 @@ export const Largo: React.FC<PropsShort> = (props) => {
       for (const gp of pl.e.golpes ?? []) out.push({ f: T(gp.en), s: "golpe", vol: 0.3 });
       for (const so of pl.e.sonidos ?? []) out.push({ f: T(so.en), s: so.s, vol: so.vol ?? 0.4 });
     });
-    return out.filter((x) => x.f >= 0);
-  }, [plan, props.palabras]);
+    return out.filter((x) => x.f >= off && (!V || x.f < off + largoV)).map((x) => ({ ...x, f: x.f - off }));
+  }, [plan, props.palabras, off, V, largoV]);
+  const fundido = (fr: number) => (V ? Math.max(0, Math.min(1, fr / 5, (largoV - fr) / 9)) : 1);
 
   return (
     <AbsoluteFill style={{ background: "#efe6d2" }}>
-      <canvas ref={ref} width={1920} height={1080} style={{ position: "absolute", inset: 0 }} />
+      <canvas ref={ref} width={W0} height={H0} style={{ position: "absolute", inset: 0 }} />
       {sonidos.map((x, i) => (
         <Sequence key={i} from={x.f} durationInFrames={Math.round(FPS * 1.6)} name={`sfx ${x.s}`}>
           <Audio src={staticFile(`sfx/${x.s}.wav`)} volume={x.vol} />
         </Sequence>
       ))}
-      {props.voz && <Audio src={staticFile(props.voz)} />}
-      {props.musica && <Audio src={staticFile(props.musica)} volume={0.08} loop />}
+      {props.voz && <Audio src={staticFile(props.voz)} trimBefore={off || undefined} volume={fundido} />}
+      {props.musica && <Audio src={staticFile(props.musica)} volume={(fr) => 0.08 * fundido(fr)} loop />}
     </AbsoluteFill>
   );
 };

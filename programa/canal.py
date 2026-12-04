@@ -13,6 +13,7 @@
                                      Usa la variante guardada de la idea (la misma que la hoja); --nueva sortea otra.
                                      --prueba usa los tiempos de mentira; --rapido lo hace a media resolución
     canal foto N SEGUNDO [--prueba] saca un fotograma (PNG) para revisar cómo queda
+    canal vertical N [--parte P] [--foto SEG] [--prueba]   Shorts VERTICALES nativos (1080×1920) desde el largo
     canal revisar N [--prueba]      una foto de cada escena en una sola hoja (1-2 min): revisar antes de montar
     canal todo N                    voz + montar seguidos (cuando el MP3 ya está en «Pon aquí tu voz»)
 
@@ -734,6 +735,48 @@ def cmd_foto(args):
     print(f"✓ {out}")
 
 
+def cmd_vertical(args):
+    """Shorts VERTICALES nativos (1080×1920) a partir de las escenas del vídeo largo y de «Textos/N - ….clips.json»:
+    el dibujo se reencuadra a lo alto (no es el vídeo horizontal con franjas), gancho arriba y subtítulos grandes.
+        canal vertical 2                 las 6 partes  →  «Vídeos listos/2 - verticales/Parte N.mp4»
+        canal vertical 2 --parte 4       solo una parte
+        canal vertical 2 --parte 4 --foto 3.5   una foto del segundo 3,5 de esa parte (para revisar)
+        --sin-subtitulos                 sin las frases grandes"""
+    n, _ = idea(args)
+    lista = json.loads(next(TEXTOS.glob(f"{n} - *.clips.json")).read_text(encoding="utf-8"))
+    def opcion(nombre):
+        return float(args[args.index(nombre) + 1]) if nombre in args else None
+    parte, foto = opcion("--parte"), opcion("--foto")
+    if parte is not None:
+        lista = [c for c in lista if c["parte"] == int(parte)]
+    props, _, _ = preparar_props(n, args)
+    escala = 1.0
+    if "--prueba" in args:  # tiempos de mentira: los segundos de la voz real se reparten en proporción
+        escala = props["duracion"] / float(lista[-1].get("total", 512.5) if lista else 512.5)
+    destino = LISTOS / f"{n} - verticales"
+    destino.mkdir(parents=True, exist_ok=True)
+    for c in lista:
+        v = {"desde": c["desde"] * escala, "hasta": c["hasta"] * escala, "gancho": c.get("gancho"), "parte": c["parte"],
+             "subtitulos": "--sin-subtitulos" not in args}
+        pf = SALIDA / f"props-{n}-vertical-{c['parte']}.json"
+        pf.write_text(json.dumps({**props, "vertical": v}, ensure_ascii=False), encoding="utf-8")
+        if foto is not None:
+            out = SALIDA / f"vertical-{n}-parte{c['parte']}-{foto:g}s.png"
+            r = subprocess.run([npx(), "remotion", "still", "src/index.ts", "vertical", str(out), f"--props={pf}", f"--frame={int(foto * 30)}", "--log=error"], cwd=RAIZ, env=entorno())
+            if r.returncode != 0:
+                fallo("No se ha podido sacar la foto.")
+            print(f"✓ {out}")
+            continue
+        bruto = SALIDA / f"vertical-{n}-{c['parte']}.mp4"
+        hilos = "100%" if NUBE else "50%"
+        r = subprocess.run([npx(), "remotion", "render", "src/index.ts", "vertical", str(bruto), f"--props={pf}", f"--concurrency={hilos}", "--crf=20", "--x264-preset=veryfast", "--log=error"], cwd=RAIZ, env=entorno())
+        if r.returncode != 0 or not bruto.exists():
+            fallo(f"Falló la parte {c['parte']}.")
+        final = destino / f"Parte {c['parte']}{' PRUEBA' if '--prueba' in args else ''}.mp4"
+        subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(bruto), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)], check=True)
+        print(f"✓ «{LISTOS.name}/{destino.name}/{final.name}» ({c['hasta'] - c['desde']:.0f} s)")
+
+
 def tiempos_escenas(n, props):
     """Segundo central de cada escena (según la palabra «desde» de cada una)."""
     pal = props["palabras"]
@@ -810,7 +853,7 @@ def cmd_todo(args):
     cmd_montar([a for a in args if a != "--prueba"])
 
 
-ORDENES = {"revisar": cmd_revisar, "todo": cmd_todo, "comprobar": cmd_comprobar, "ideas": cmd_ideas, "guion": cmd_guion, "voz": cmd_voz, "prueba": cmd_prueba, "montar": cmd_montar, "foto": cmd_foto}
+ORDENES = {"revisar": cmd_revisar, "todo": cmd_todo, "comprobar": cmd_comprobar, "ideas": cmd_ideas, "guion": cmd_guion, "voz": cmd_voz, "prueba": cmd_prueba, "montar": cmd_montar, "foto": cmd_foto, "vertical": cmd_vertical}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in ORDENES:

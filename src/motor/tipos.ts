@@ -15,6 +15,16 @@ export type PropsShort = {
   boca?: number[] | null; // volumen de la voz por fotograma (0..1): la boca del personaje lo sigue
   voz: string | null; // ruta dentro de public/ (o null en modo prueba)
   musica: string | null;
+  /** SHORT VERTICAL nativo (1080×1920) sacado del vídeo largo: trozo [desde, hasta] en segundos de la voz */
+  vertical?: Vertical | null;
+};
+
+export type Vertical = {
+  desde: number;
+  hasta: number;
+  gancho?: string; // «LÍNEA 1|LÍNEA 2» arriba (amarillo + blanco)
+  parte?: number;
+  subtitulos?: boolean; // frases grandes palabra a palabra (en los Shorts sí; en el largo no)
 };
 
 /**
