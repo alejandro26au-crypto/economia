@@ -115,6 +115,15 @@ océano (para reutilizar) y estructura del código. Piezas para decorados: `src/
   curiosidad (comprobar con el autocompletado de YouTube antes del guion). Los Shorts del vídeo 2 NO se publicaron →
   publicar SIEMPRE los Shorts junto al largo. «Probar y comparar»: sin datos todavía.
   Shorts verticales nativos: `./canal vertical N` (prueba con la Parte 4 del vídeo 2, pendiente del visto bueno).
+- VÍDEO 3 (4 dic, rama `claude/pensive-planck-beibu7`): «Cómo salir de deudas sin ganar más dinero» (título = búsqueda
+  real, `docs/busquedas.md`). Guion v1.2 (7.778 car.) + `.fuentes.md` + `Textos/3 - deudas.py` (simulación). Escenas
+  `src/ideas/3.ts` (148 planos; metáfora: bola de nieve; mantra «O la bola te aplasta… o la empujas tú»). Nuevo:
+  lugares `ladera` y `universidad`, objetos `bola` (deudas o pagos), `deudas` (4 tarjetas con tachas y cuotas) y
+  `lista` (notas del teléfono), profes `profe1/2`, claves `baja`/`mueve` (un objeto se ve desde el inicio y se mueve en
+  su palabra). `canal revisar` saca los centros de escena con `programa/escenas.ts`. MONTADO: `Vídeos listos/3 - …
+  (8800).mp4` (8 min 28 s) + `.srt` + `3 - ligero.mp4`; paquete `.publicar.md` y 6 Shorts VERTICALES
+  (`./canal vertical 3`, `Vídeos listos/3 - verticales/`). SIGUIENTE: miniaturas A/B/C en Nano Banana → publicar el
+  largo y la Parte 1 el mismo día → datos.
 - (hecho) SIGUIENTE (30 nov): nuevo chat → analizar estadísticas del vídeo 1 (capturas de YouTube Studio del usuario) →
   apuntar lecciones en `docs/analisis-video-1.md` → vídeo 2.
 - PENDIENTE (en orden): 1) personaje y especie (APROBADOS); 2) escenarios (muestra hecha; se hacen por vídeo); 3) montaje por tramos para vídeos largos; 4) control de calidad con ffmpeg (congelados,
