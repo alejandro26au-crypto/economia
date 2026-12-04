@@ -1,0 +1,8 @@
+[
+ {"parte": 1, "desde": 0.0, "hasta": 37.5, "gancho": "SALIR DE DEUDAS|SIN GANAR MÁS DINERO"},
+ {"parte": 2, "desde": 75.8, "hasta": 125.0, "gancho": "PAGAS Y PAGAS|Y LA DEUDA NO BAJA"},
+ {"parte": 3, "desde": 125.0, "hasta": 156.8, "gancho": "EL PAGO MÍNIMO|PARECE UN FAVOR. NO LO ES"},
+ {"parte": 4, "desde": 159.5, "hasta": 206.5, "gancho": "6.000 PERSONAS CON DEUDAS|¿QUIÉN CONSIGUE SALIR?"},
+ {"parte": 5, "desde": 301.9, "hasta": 343.0, "gancho": "¿BOLA DE NIEVE O AVALANCHA?|HICE LA CUENTA"},
+ {"parte": 6, "desde": 362.4, "hasta": 391.5, "gancho": "LA TRAMPA DEL DÍA|QUE TERMINAS UNA DEUDA"}
+]
